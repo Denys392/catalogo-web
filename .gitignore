@@ -45,6 +45,12 @@ $RECYCLE.BIN/
 .vagrant
 Vagrantfile
 
+# Ignorar todo dentro de uploads
+public/uploads/*
+
+# Pero NO ignorar el placeholder
+!public/uploads/.gitkeep
+
 #-------------------------
 # Temporary Files
 #-------------------------
