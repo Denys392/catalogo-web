@@ -16,7 +16,7 @@ Actualmente, el sistema se encuentra en fase inicial con enfoque en el frontend 
 
 ---
 
-## 🛠 Tecnologías utilizadas
+## Tecnologías utilizadas
 
 * PHP 8.1+
 * CodeIgniter 4
