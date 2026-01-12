@@ -1,0 +1,314 @@
+/** Página de Nosotros - Estilo minimalista **/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond: wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --color-primary: #C7A17A;
+    --color-primary-dark: #A68968;
+    --color-text: #2C2C2C;
+    --color-text-light: #6B6B6B;
+    --color-border: #E8E2D9;
+    --color-white: #FFFFFF;
+    --color-bg:  #FAF8F5;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* ===== CONTENEDOR ESTRECHO ===== */
+.container-narrow {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ===== NUESTRA HISTORIA ===== */
+.bloque-historia h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.bloque-historia p {
+    font-size: 16px;
+    line-height:  1.9;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+/* ===== MISIÓN Y VISIÓN ===== */
+.grid-2 {
+    display:  grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.mision-card,
+.vision-card {
+    background-color: var(--color-white);
+    padding: 40px 35px;
+    border:  1px solid var(--color-border);
+    text-align: center;
+}
+
+.mision-card .icon,
+.vision-card .icon {
+    font-size:  48px;
+    margin-bottom:  20px;
+}
+
+.mision-card h3,
+.vision-card h3 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--color-text);
+}
+
+.mision-card p,
+.vision-card p {
+    font-size:  15px;
+    line-height:  1.8;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+/* ===== VALORES ===== */
+.valores h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+.valor-item {
+    text-align: center;
+    padding: 30px 20px;
+    background-color:  var(--color-white);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.3s ease;
+}
+
+.valor-item:hover {
+    border-color: var(--color-primary);
+}
+
+.valor-icon {
+    font-size: 36px;
+    margin-bottom:  15px;
+}
+
+.valor-item h4 {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight:  500;
+    color: var(--color-text);
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* ===== GALERÍA DE MOMENTOS ===== */
+.galeria-momentos h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing:  1px;
+}
+
+.galeria-momentos .subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-text-light);
+    margin-bottom: 50px;
+}
+
+.galeria-item {
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+    background-color: #F5F5F5;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== CONTACTO INFO ===== */
+.contacto-info h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing:  1px;
+}
+
+.contacto-card {
+    background-color: var(--color-white);
+    padding: 40px;
+    border: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.contacto-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.contacto-card h4 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight:  400;
+    margin-bottom: 20px;
+    color: var(--color-text);
+}
+
+.contacto-card p {
+    font-size:  15px;
+    line-height:  1.8;
+    color: var(--color-text-light);
+    margin: 0 0 15px 0;
+}
+
+.contacto-card a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contacto-card a:hover {
+    color: var(--color-primary-dark);
+}
+
+.btn-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* ===== CTA FINAL ===== */
+.cta-final {
+    background-color: var(--color-white);
+}
+
+.cta-final .cta-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.cta-final h2 {
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: var(--color-text);
+}
+
+.cta-final p {
+    font-size: 16px;
+    color: var(--color-text-light);
+    margin-bottom:  35px;
+}
+
+.cta-final .btn-primary,
+.cta-final .btn-secondary {
+    margin:  0 10px 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container-narrow {
+        padding: 0 20px;
+    }
+
+    .bloque-historia h2,
+    .valores h2,
+    .galeria-momentos h2,
+    .contacto-info h2 {
+        font-size: 32px;
+    }
+
+    .bloque-historia p {
+        text-align: left;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .valores-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .valor-item {
+        padding: 25px 15px;
+    }
+
+    .galeria-item {
+        height:  350px;
+    }
+
+    .contacto-card {
+        padding: 30px 20px;
+    }
+
+    .cta-final h2 {
+        font-size: 28px;
+    }
+
+    .cta-final .btn-primary,
+    .cta-final .btn-secondary {
+        display: block;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bloque-historia h2,
+    .valores h2,
+    .galeria-momentos h2,
+    .contacto-info h2 {
+        font-size:  26px;
+    }
+
+    .valores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-item {
+        height:  300px;
+    }
+
+    .mision-card,
+    .vision-card {
+        padding: 30px 20px;
+    }
+
+    .mision-card h3,
+    .vision-card h3 {
+        font-size: 24px;
+    }
+
+    .cta-final .cta-content {
+        padding:  40px 20px;
+    }
+
+    .cta-final h2 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,531 @@
+/** Fuentes de letra importadas de Google Fonts **/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond: wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* ===== VARIABLES Y RESET ===== */
+:root {
+    --color-primary: #C7A17A;
+    --color-primary-dark: #A68968;
+    --color-secondary: #FAF8F5;
+    --color-text: #2C2C2C;
+    --color-text-light: #6B6B6B;
+    --color-border: #E8E2D9;
+    --color-white: #FFFFFF;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height:  1.7;
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* ===== UTILIDADES ===== */
+.container {
+    max-width: 1200px;
+    margin:  0 auto;
+    padding: 0 30px;
+}
+
+.padded {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--color-white);
+}
+
+.btn-center {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ===== TIPOGRAFÍA ===== */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+section h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+section .subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-text-light);
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+section p {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--color-text-light);
+    line-height: 1.8;
+}
+
+/* ===== BOTONES ===== */
+.btn-primary,
+.btn-secondary,
+.btn-ver-mas {
+    display: inline-block;
+    padding: 14px 40px;
+    font-size: 13px;
+    font-weight:  500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--color-primary);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-ver-mas {
+    background-color:  transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 12px 30px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.btn-ver-mas:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ===== HERO BANNER ===== */
+.hero-banner {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    background-color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-banner::before {
+    content: '';
+    position:  absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('../img/img-principal.jpg') center/cover no-repeat;
+    opacity: 0.15;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding: 0 30px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 300;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    color: var(--color-text);
+}
+
+.hero-content p {
+    font-size:  16px;
+    margin-bottom:  40px;
+    font-weight: 300;
+    color: var(--color-text-light);
+    letter-spacing: 0.5px;
+}
+
+/* ===== BIENVENIDA ===== */
+.bienvenida {
+    background-color: var(--color-white);
+}
+
+.bienvenida h2 {
+    color: var(--color-primary);
+}
+
+/* ===== GRIDS ===== */
+.grid-3 {
+    display:  grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+}
+
+/* ===== CARDS DE CATEGORÍA ===== */
+.card-categoria {
+    text-align: center;
+}
+
+.card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: var(--color-white);
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 400px;
+    object-fit:  cover;
+}
+
+.card-categoria h3 {
+    font-size: 22px;
+    font-weight:  400;
+    color: var(--color-text);
+    letter-spacing: 1px;
+}
+
+#categoria-texto {
+    color: var(--color-primary);
+    font-style: italic;
+}
+
+/* ===== CARDS DE VESTIDO ===== */
+.card-vestido {
+    background-color: var(--color-white);
+}
+
+.card-img {
+    position: relative;
+    overflow: hidden;
+    height: 450px;
+    background-color:  #F5F5F5;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color:  var(--color-white);
+    color: var(--color-text);
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border:  1px solid var(--color-border);
+}
+
+.badge-new {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.card-body {
+    padding: 25px 0;
+    text-align: center;
+}
+
+.card-body h3 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.codigo {
+    font-size: 12px;
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+    text-align: center ! important;
+    letter-spacing: 0.5px;
+}
+
+/* ===== GALERÍA ===== */
+.galeria-item {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    background-color:  #F5F5F5;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== UBICACIÓN ===== */
+.ubicacion {
+    background-color:  var(--color-white);
+}
+
+.mapa-container {
+    margin-top: 40px;
+    overflow: hidden;
+    border:  1px solid var(--color-border);
+}
+
+.mapa-container iframe {
+    width: 100%;
+    height: 450px;
+    display: block;
+}
+
+/* ===== HORARIOS ===== */
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 600px;
+    margin: 40px auto 0;
+    border: 1px solid var(--color-border);
+}
+
+.horario-item {
+    background-color: var(--color-white);
+    padding: 18px 30px;
+    text-align: center;
+    font-weight: 400;
+    font-size: 14px;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.horario-item:nth-child(2n) {
+    border-right:  none;
+}
+
+.horario-item:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+.horario-item.cerrado {
+    background-color:  var(--color-secondary);
+    color: var(--color-text-light);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color:  var(--color-text);
+    color: #B8B8B8;
+    padding: 50px 0 30px;
+    text-align: center;
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-redes a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border:  1px solid #4A4A4A;
+    transition: all 0.3s ease;
+}
+
+.footer-redes a:hover {
+    border-color: var(--color-primary);
+}
+
+.footer-redes svg {
+    width: 18px;
+    height: 18px;
+    fill: #B8B8B8;
+}
+
+.footer-redes a:hover svg {
+    fill:  var(--color-primary);
+}
+
+.footer p {
+    margin:  10px 0;
+    font-size: 13px;
+}
+
+.footer strong {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* ===== DIVISOR SUTIL ===== */
+.categorias::before,
+.vestidos-destacados::before,
+.nueva-coleccion::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 0 auto 60px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-banner {
+        height: 60vh;
+        min-height: 450px;
+    }
+
+    section h2 {
+        font-size: 34px;
+    }
+
+    .grid-3 {
+        grid-template-columns:  repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .padded {
+        padding: 60px 0;
+    }
+
+    .card-img {
+        height: 350px;
+    }
+
+    .card-img-wrapper img {
+        height: 350px;
+    }
+
+    .galeria-item {
+        height:  300px;
+    }
+
+    .horarios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .horario-item {
+        border-right: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-banner {
+        height: 50vh;
+        min-height: 400px;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .padded {
+        padding: 50px 0;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 12px 30px;
+        font-size:  12px;
+    }
+
+    .card-img {
+        height: 400px;
+    }
+
+    .card-img-wrapper img {
+        height:  400px;
+    }
+
+    .galeria-item {
+        height: 350px;
+    }
+
+    .footer-redes {
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .grid-3 {
+        gap: 50px;
+    }
+}

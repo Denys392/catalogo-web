@@ -1,0 +1,450 @@
+/** Layout CSS - Header y Footer **/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond: wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --color-primary: #C7A17A;
+    --color-primary-dark: #A68968;
+    --color-text: #2C2C2C;
+    --color-text-light: #6B6B6B;
+    --color-border: #E8E2D9;
+    --color-white: #FFFFFF;
+    --color-bg: #FAF8F5;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index:  1000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo a {
+    display: block;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+/* Navegación principal */
+.nav-main {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+}
+
+/* Acciones del header */
+.header-actions {
+    display:  flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn-search,
+.btn-user {
+    background:  none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.3s ease;
+}
+
+.btn-search:hover,
+.btn-user:hover {
+    color: var(--color-primary);
+}
+
+/* Menú hamburguesa */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 2px;
+    background-color:  var(--color-text);
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Barra de búsqueda */
+.search-bar {
+    max-height: 0;
+    overflow:  hidden;
+    transition: max-height 0.3s ease;
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+.search-bar.active {
+    max-height: 500px;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    position: relative;
+}
+
+#search-input {
+    width:  100%;
+    padding: 15px 50px 15px 20px;
+    border: 1px solid var(--color-border);
+    font-size: 15px;
+    font-family: var(--font-body);
+}
+
+.btn-close-search {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+}
+
+/* ===== RESULTADOS DE BÚSQUEDA MEJORADOS ===== */
+.search-results {
+    margin-top: 15px;
+    background-color: var(--color-white);
+    border:  1px solid var(--color-border);
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-results.active {
+    display: block;
+}
+
+/* Item de resultado */
+.search-result-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-bottom:  1px solid var(--color-border);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: var(--color-bg);
+}
+
+/* Imagen del resultado */
+.search-result-img {
+    width: 60px;
+    height: 60px;
+    object-fit:  cover;
+    flex-shrink: 0;
+}
+
+/* Info del resultado */
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-info h4 {
+    font-size: 15px;
+    font-weight:  500;
+    margin-bottom: 5px;
+    color: var(--color-text);
+}
+
+.search-result-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--color-text-light);
+}
+
+.search-result-meta .categoria {
+    color: var(--color-primary);
+}
+
+.search-result-meta .codigo {
+    color: var(--color-text-light);
+}
+
+/* Estado vacío */
+.search-empty {
+    padding: 30px;
+    text-align:  center;
+    color: var(--color-text-light);
+}
+
+.search-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Loading */
+.search-loading {
+    padding: 30px;
+    text-align: center;
+    color: var(--color-text-light);
+}
+
+.search-loading p {
+    margin:  0;
+    font-size: 14px;
+}
+
+/* Scrollbar personalizado */
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+    background:  var(--color-primary);
+}
+
+/* Overlay */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* Main content */
+.main-content {
+    min-height: calc(100vh - 400px);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: var(--color-text);
+    color: #B8B8B8;
+    padding: 60px 0 20px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.footer-logo {
+    margin-bottom: 15px;
+}
+
+.footer-logo img {
+    height: 45px;
+    width: auto;
+    filter: brightness(0) invert(1);
+}
+
+.footer-desc {
+    font-size: 14px;
+    line-height:  1.6;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 10px;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: #B8B8B8;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: var(--color-primary);
+}
+
+.footer-contact li {
+    font-size: 14px;
+}
+
+/* Redes sociales */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 0;
+    border-top: 1px solid #3A3A3A;
+    border-bottom: 1px solid #3A3A3A;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border:  1px solid #4A4A4A;
+    color: #B8B8B8;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* Copyright */
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    margin:  5px 0;
+}
+
+.footer-bottom strong {
+    color: var(--color-primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .nav-main {
+        gap: 25px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 15px 20px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-main {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width:  280px;
+        height: 100vh;
+        background-color:  var(--color-white);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        gap: 25px;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        align-items: flex-start;
+    }
+
+    .nav-main.active {
+        right: 0;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .search-container {
+        padding: 20px;
+    }
+}
