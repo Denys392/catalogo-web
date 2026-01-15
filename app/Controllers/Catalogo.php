@@ -18,7 +18,6 @@ class Catalogo extends BaseController
 
     public function __construct()
     {
-        $this->whatsappConfig = new WhatsAppConfig();
         helper('whatsapp');
     }
     public function index(){
