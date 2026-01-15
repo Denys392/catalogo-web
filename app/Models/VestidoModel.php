@@ -218,13 +218,59 @@ class VestidoModel extends Model
             
             // 2. Actualizar colores
             if (isset($data['colores'])) {
-                // Eliminar colores existentes
-                $db->table('vestido_colores')
+                // Obtener colores actuales
+                $coloresActuales = $db->table('vestido_colores')
                     ->where('vestido_id', $vestidoId)
-                    ->delete();
+                    ->get()
+                    ->getResultArray();
                 
-                // Insertar nuevos colores
-                foreach ($data['colores'] as $colorId) {
+                $coloresActualesIds = array_column($coloresActuales, 'color_id');
+                $coloresNuevosIds = $data['colores'];
+                
+                // Encontrar colores que se eliminaron
+                $coloresEliminados = array_diff($coloresActualesIds, $coloresNuevosIds);
+                
+                // Eliminar imágenes físicas Y registros de colores eliminados
+                foreach ($coloresEliminados as $colorEliminadoId) {
+                    // Obtener vestido_color_id
+                    $vestidoColor = $db->table('vestido_colores')
+                        ->where('vestido_id', $vestidoId)
+                        ->where('color_id', $colorEliminadoId)
+                        ->get()
+                        ->getRowArray();
+                    
+                    if ($vestidoColor) {
+                        // Obtener imágenes de este color
+                        $imagenes = $db->table('imagenes')
+                            ->where('vestido_color_id', $vestidoColor['id'])
+                            ->get()
+                            ->getResultArray();
+                        
+                        // Eliminar archivos físicos
+                        foreach ($imagenes as $imagen) {
+                            $rutaCompleta = FCPATH . 'uploads/vestidos/' . $imagen['ruta'];
+                            if (file_exists($rutaCompleta)) {
+                                unlink($rutaCompleta);
+                            }
+                        }
+                        
+                        // Eliminar registros de imágenes
+                        $db->table('imagenes')
+                            ->where('vestido_color_id', $vestidoColor['id'])
+                            ->delete();
+                        
+                        // Eliminar SOLO este color específico
+                        $db->table('vestido_colores')
+                            ->where('id', $vestidoColor['id'])
+                            ->delete();
+                    }
+                }
+                
+                // Encontrar colores nuevos que se agregaron
+                $coloresAAgregar = array_diff($coloresNuevosIds, $coloresActualesIds);
+                
+                // Insertar SOLO los colores nuevos
+                foreach ($coloresAAgregar as $colorId) {
                     $db->table('vestido_colores')->insert([
                         'vestido_id' => $vestidoId,
                         'color_id' => $colorId,

@@ -470,15 +470,17 @@ class Vestidos extends BaseController
             // 1. Actualizar imagen de portada si hay una nueva
             $imagenPortada = $this->request->getFile('imagen_portada');
             if ($imagenPortada && $imagenPortada->isValid() && !$imagenPortada->hasMoved()) {
-                // Eliminar imagen anterior
+                // Eliminar imagen anterior del servidor
                 if ($nombrePortada && file_exists(FCPATH . 'uploads/vestidos/' . $nombrePortada)) {
-                    unlink(FCPATH . 'uploads/vestidos/' . $nombrePortada);
+                    @unlink(FCPATH . 'uploads/vestidos/' . $nombrePortada);
+                    log_message('info', 'Imagen de portada anterior eliminada: ' . $nombrePortada);
                 }
                 
                 // Subir nueva imagen
                 $extension = $imagenPortada->getExtension();
                 $nombrePortada = time() . '_portada_' . uniqid() . '.' . $extension;
                 $imagenPortada->move(FCPATH . 'uploads/vestidos', $nombrePortada);
+                log_message('info', 'Nueva imagen de portada guardada: ' . $nombrePortada);
             }
             
             // 2. Preparar datos para actualizar

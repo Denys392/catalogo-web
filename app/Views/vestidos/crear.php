@@ -198,36 +198,6 @@
     </div>
 </form>
 
-<!-- Template para sección de color (oculto) -->
-<template id="template-color-seccion">
-    <div class="color-imagenes-section" data-color-id="COLOR_ID">
-        <div class="color-section-header">
-            <span class="color-dot-inline" style="background-color: COLOR_HEX"></span>
-            <span class="color-name">COLOR_NOMBRE</span>
-            <button type="button" 
-                    class="btn-add-images-inline" 
-                    onclick="document.getElementById('file-COLOR_ID').click()">
-                <i class="fas fa-upload"></i> Seleccionar Imágenes
-            </button>
-        </div>
-        
-        <input type="file" 
-               name="imagenes_color_COLOR_ID[]" 
-               id="file-COLOR_ID" 
-               class="file-hidden" 
-               multiple 
-               accept="image/*"
-               onchange="previsualizarImagenesColor(this, COLOR_ID)">
-        
-        <div class="imagenes-preview-grid" id="preview-grid-COLOR_ID">
-            <div class="empty-images-preview">
-                <i class="fas fa-image"></i>
-                <span>Sin imágenes seleccionadas</span>
-            </div>
-        </div>
-    </div>
-</template>
-
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
@@ -611,6 +581,12 @@ const coloresData = <?= json_encode(array_map(function($c) {
     ];
 }, $colores)) ?>;
 
+// Inicializar al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+    // Actualizar secciones si hay colores pre-seleccionados
+    actualizarSeccionesImagenes();
+});
+
 // Previsualizar imagen de portada
 function previsualizarPortada(input) {
     const preview = document.getElementById('imagen-preview');
@@ -632,56 +608,146 @@ function previsualizarPortada(input) {
 // Actualizar secciones de imágenes según colores seleccionados
 function actualizarSeccionesImagenes() {
     const container = document.getElementById('imagenes-por-color-container');
-    const coloresSeleccionados = Array.from(document.querySelectorAll('input[name="colores[]"]:checked'))
-        .map(cb => parseInt(cb.value));
+    const checkboxes = document.querySelectorAll('input[name="colores[]"]:checked');
+    const coloresSeleccionados = Array.from(checkboxes).map(cb => parseInt(cb.value));
     
-    // Limpiar contenedor
-    container.innerHTML = '';
-    
+    // Si no hay colores seleccionados, mostrar mensaje
     if (coloresSeleccionados.length === 0) {
-        container.innerHTML = `
-            <div class="empty-color-message">
-                <i class="fas fa-palette"></i>
-                <p>Selecciona al menos un color para subir imágenes</p>
-            </div>
-        `;
+        // Ocultar todas las secciones
+        container.querySelectorAll('.color-imagenes-section').forEach(s => s.style.display = 'none');
+        
+        // Mostrar mensaje si no existe
+        let mensaje = container.querySelector('.empty-color-message');
+        if (!mensaje) {
+            container.innerHTML = `
+                <div class="empty-color-message">
+                    <i class="fas fa-palette"></i>
+                    <p>Selecciona al menos un color para subir imágenes</p>
+                </div>
+            ` + container.innerHTML;
+        } else {
+            mensaje.style.display = 'block';
+        }
         return;
     }
     
-    // Crear sección para cada color seleccionado
+    // Ocultar mensaje vacío si existe
+    const mensaje = container.querySelector('.empty-color-message');
+    if (mensaje) {
+        mensaje.style.display = 'none';
+    }
+    
+    // Procesar cada color seleccionado
     coloresSeleccionados.forEach(colorId => {
-        const color = coloresData.find(c => c.id === colorId);
-        if (!color) return;
+        let seccion = container.querySelector(`[data-color-id="${colorId}"]`);
         
-        const template = document.getElementById('template-color-seccion').content.cloneNode(true);
-        const section = template.querySelector('.color-imagenes-section');
+        // Si la sección no existe, crearla
+        if (!seccion) {
+            const color = coloresData.find(c => c.id === colorId);
+            if (!color) return;
+            
+            const seccionHTML = `
+                <div class="color-imagenes-section" data-color-id="${colorId}">
+                    <div class="color-section-header">
+                        <span class="color-dot-inline" style="background-color: ${color.hex}"></span>
+                        <span class="color-name">${color.nombre}</span>
+                        <button type="button" 
+                                class="btn-add-images-inline" 
+                                onclick="document.getElementById('file-${colorId}').click()">
+                            <i class="fas fa-upload"></i> Seleccionar Imágenes
+                        </button>
+                    </div>
+                    
+                    <input type="file" 
+                           name="imagenes_color_${colorId}[]" 
+                           id="file-${colorId}" 
+                           class="file-hidden" 
+                           multiple 
+                           accept="image/*"
+                           onchange="previsualizarImagenesColor(this, ${colorId})">
+                    
+                    <div class="imagenes-preview-grid" id="preview-grid-${colorId}">
+                        <div class="empty-images-preview">
+                            <i class="fas fa-image"></i>
+                            <span>Sin imágenes seleccionadas</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', seccionHTML);
+            seccion = container.querySelector(`[data-color-id="${colorId}"]`);
+        }
         
-        // Reemplazar placeholders
-        section.innerHTML = section.innerHTML
-            .replaceAll('COLOR_ID', colorId)
-            .replaceAll('COLOR_NOMBRE', color.nombre)
-            .replaceAll('COLOR_HEX', color.hex);
-        
-        container.appendChild(section);
+        // Mostrar la sección
+        seccion.style.display = 'block';
+    });
+    
+    // Ocultar secciones de colores no seleccionados (sin eliminarlas)
+    container.querySelectorAll('.color-imagenes-section').forEach(seccion => {
+        const colorId = parseInt(seccion.dataset.colorId);
+        if (!coloresSeleccionados.includes(colorId)) {
+            seccion.style.display = 'none';
+        }
     });
 }
 
 // Previsualizar imágenes por color
 function previsualizarImagenesColor(input, colorId) {
     const grid = document.getElementById('preview-grid-' + colorId);
+    const newFiles = input.files;
     
-    if (input.files && input.files.length > 0) {
-        grid.innerHTML = '';
+    if (newFiles && newFiles.length > 0) {
+        // Eliminar mensaje vacío si existe
+        const emptyMsg = grid.querySelector('.empty-images-preview');
+        if (emptyMsg) {
+            emptyMsg.remove();
+        }
         
-        Array.from(input.files).forEach((file, index) => {
+        // ACUMULAR archivos en lugar de reemplazar
+        const dt = new DataTransfer();
+        const indexInicial = grid.querySelectorAll('.preview-imagen-item').length;
+        
+        // Agregar archivos existentes primero
+        const todosLosArchivos = [];
+        
+        // Si ya había archivos guardados, agregarlos primero
+        if (input.dataset.allFiles) {
+            const archivosAnteriores = JSON.parse(input.dataset.allFiles);
+            archivosAnteriores.forEach(f => todosLosArchivos.push(f));
+        }
+        
+        // Agregar los nuevos archivos
+        Array.from(newFiles).forEach(file => todosLosArchivos.push(file));
+        
+        // Reconstruir DataTransfer con TODOS los archivos
+        todosLosArchivos.forEach(file => {
+            dt.items.add(file);
+        });
+        
+        // Actualizar el input con todos los archivos acumulados
+        input.files = dt.files;
+        
+        // Guardar referencia de archivos
+        input.dataset.allFiles = JSON.stringify(todosLosArchivos.map((f, i) => ({
+            name: f.name,
+            size: f.size,
+            type: f.type,
+            index: i
+        })));
+        
+        // Agregar previsualizaciones SOLO de los archivos NUEVOS
+        Array.from(newFiles).forEach((file, idx) => {
             const reader = new FileReader();
+            const fileIndex = indexInicial + idx;
             
             reader.onload = function(e) {
                 const div = document.createElement('div');
                 div.className = 'preview-imagen-item';
+                div.dataset.fileIndex = fileIndex;
                 div.innerHTML = `
-                    <img src="${e.target.result}" alt="Preview ${index + 1}">
-                    <button type="button" class="btn-remove-preview" onclick="eliminarPreview(${colorId}, ${index})">
+                    <img src="${e.target.result}" alt="Preview ${fileIndex + 1}">
+                    <button type="button" class="btn-remove-preview" onclick="eliminarPreview(${colorId}, ${fileIndex})">
                         <i class="fas fa-times"></i>
                     </button>
                 `;
@@ -690,6 +756,8 @@ function previsualizarImagenesColor(input, colorId) {
             
             reader.readAsDataURL(file);
         });
+        
+        console.log('Total de archivos acumulados para color ' + colorId + ':', input.files.length);
     } else {
         grid.innerHTML = `
             <div class="empty-images-preview">
@@ -701,18 +769,66 @@ function previsualizarImagenesColor(input, colorId) {
 }
 
 // Eliminar preview
-function eliminarPreview(colorId, index) {
+function eliminarPreview(colorId, fileIndex) {
     const input = document.getElementById('file-' + colorId);
-    const dt = new DataTransfer();
+    const grid = document.getElementById('preview-grid-' + colorId);
     
-    Array.from(input.files).forEach((file, i) => {
-        if (i !== index) {
-            dt.items.add(file);
+    // Obtener el elemento visual a eliminar
+    const items = Array.from(grid.querySelectorAll('.preview-imagen-item'));
+    const itemToRemove = items.find(item => parseInt(item.dataset.fileIndex) === fileIndex);
+    
+    if (!itemToRemove) return;
+    
+    if (input && input.files.length > 0) {
+        const dt = new DataTransfer();
+        const nuevosArchivos = [];
+        
+        // Reconstruir sin el archivo eliminado
+        Array.from(input.files).forEach((file, i) => {
+            if (i !== fileIndex) {
+                dt.items.add(file);
+                nuevosArchivos.push(file);
+            }
+        });
+        
+        input.files = dt.files;
+        
+        // Actualizar dataset
+        if (nuevosArchivos.length > 0) {
+            input.dataset.allFiles = JSON.stringify(nuevosArchivos.map((f, i) => ({
+                name: f.name,
+                size: f.size,
+                type: f.type,
+                index: i
+            })));
+        } else {
+            delete input.dataset.allFiles;
         }
-    });
-    
-    input.files = dt.files;
-    previsualizarImagenesColor(input, colorId);
+        
+        console.log('Eliminado archivo en índice', fileIndex, 'Archivos restantes:', input.files.length);
+        
+        // Eliminar el preview visual
+        itemToRemove.remove();
+        
+        // Si no quedan archivos, mostrar mensaje
+        if (input.files.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-images-preview">
+                    <i class="fas fa-image"></i>
+                    <span>Sin imágenes seleccionadas</span>
+                </div>
+            `;
+        } else {
+            // Reindexar los elementos restantes
+            grid.querySelectorAll('.preview-imagen-item').forEach((item, newIndex) => {
+                item.dataset.fileIndex = newIndex;
+                const btn = item.querySelector('.btn-remove-preview');
+                if (btn) {
+                    btn.setAttribute('onclick', `eliminarPreview(${colorId}, ${newIndex})`);
+                }
+            });
+        }
+    }
 }
 
 // Validar formulario antes de enviar

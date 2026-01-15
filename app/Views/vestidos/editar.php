@@ -151,7 +151,10 @@
                                 <input type="checkbox" 
                                        name="colores[]" 
                                        value="<?= $color['id'] ?>"
-                                       <?= in_array($color['id'], $vestido['colores_ids']) ? 'checked' : '' ?>>
+                                       data-color-nombre="<?= esc($color['nombre']) ?>"
+                                       data-color-hex="<?= esc($color['hex']) ?>"
+                                       <?= in_array($color['id'], $vestido['colores_ids']) ? 'checked' : '' ?>
+                                       onchange="actualizarSeccionesImagenes()">
                                 <span class="color-dot" style="background-color: <?= esc($color['hex']) ?>" title="<?= esc($color['nombre']) ?>"></span>
                             </label>
                             <?php endforeach; ?>
@@ -829,6 +832,18 @@
 // Array para almacenar IDs de imágenes a eliminar
 let imagenesAEliminar = [];
 
+// Colores originales del vestido
+const coloresOriginales = <?= json_encode($vestido['colores_ids']) ?>;
+
+// Mapeo de colores para referencia
+const todosLosColores = <?= json_encode(array_map(function($c) {
+    return [
+        'id' => $c['id'],
+        'nombre' => $c['nombre'],
+        'hex' => $c['hex']
+    ];
+}, $colores)) ?>;
+
 // Inicializar Sortable para cada grid
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.sortable').forEach(grid => {
@@ -842,6 +857,91 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Actualizar secciones de imágenes dinámicamente
+function actualizarSeccionesImagenes() {
+    const container = document.getElementById('imagenes-por-color');
+    const checkboxes = document.querySelectorAll('input[name="colores[]"]:checked');
+    
+    // Obtener IDs de colores actualmente seleccionados
+    const coloresSeleccionados = Array.from(checkboxes).map(cb => parseInt(cb.value));
+    
+    // Procesar cada color seleccionado
+    coloresSeleccionados.forEach(colorId => {
+        let seccion = container.querySelector(`[data-color-id="${colorId}"]`);
+        
+        // Si la sección no existe, crearla (es un color nuevo)
+        if (!seccion) {
+            // Buscar el checkbox correspondiente para obtener los datos
+            const checkbox = document.querySelector(`input[name="colores[]"][value="${colorId}"]`);
+            if (!checkbox) return;
+            
+            const colorNombre = checkbox.dataset.colorNombre || 'Color';
+            const colorHex = checkbox.dataset.colorHex || '#000000';
+            
+            const seccionHTML = `
+                <div class="color-imagenes-section" data-color-id="${colorId}" data-is-new="true">
+                    <div class="color-section-header">
+                        <span class="color-dot-inline" style="background-color: ${colorHex}"></span>
+                        <span class="color-name">${colorNombre}</span>
+                        <span class="badge badge-light" style="background: #fef3c7; color: #92400e;">
+                            <i class="fas fa-plus-circle"></i> Nuevo color
+                        </span>
+                        <button type="button" 
+                                class="btn-add-images" 
+                                onclick="document.getElementById('file-${colorId}').click()">
+                            <i class="fas fa-plus"></i> Añadir
+                        </button>
+                    </div>
+                    
+                    <input type="file" 
+                           name="imagenes_color_${colorId}[]"
+                           id="file-${colorId}" 
+                           class="file-hidden" 
+                           multiple 
+                           accept="image/*"
+                           onchange="previsualizarNuevasImagenes(this, ${colorId})">
+                    
+                    <div class="imagenes-mini-grid" id="grid-${colorId}" data-vestido-color-id="nuevo">
+                        <div class="empty-images-mini">
+                            <i class="fas fa-image"></i>
+                            <span>Sin imágenes - Agrega algunas para este color</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', seccionHTML);
+            seccion = container.querySelector(`[data-color-id="${colorId}"]`);
+        }
+        
+        // Mostrar la sección
+        seccion.style.display = 'block';
+    });
+    
+    // Ocultar secciones de colores no seleccionados (sin eliminarlas)
+    container.querySelectorAll('.color-imagenes-section').forEach(seccion => {
+        const colorId = parseInt(seccion.dataset.colorId);
+        if (!coloresSeleccionados.includes(colorId)) {
+            seccion.style.display = 'none';
+            
+            // Si es una sección nueva (sin imágenes guardadas), limpiar el input file
+            // para que no se envíe al servidor
+            if (seccion.dataset.isNew === 'true') {
+                const input = seccion.querySelector('input[type="file"]');
+                if (input) {
+                    input.disabled = true; // Deshabilitar para que no se envíe
+                }
+            }
+        } else {
+            // Si se vuelve a seleccionar, habilitar el input
+            const input = seccion.querySelector('input[type="file"]');
+            if (input) {
+                input.disabled = false;
+            }
+        }
+    });
+}
 
 // Previsualizar imagen de portada
 function previsualizarPortada(input) {
@@ -864,9 +964,9 @@ function previsualizarPortada(input) {
 // Previsualizar nuevas imágenes antes de guardar
 function previsualizarNuevasImagenes(input, colorId) {
     const grid = document.getElementById('grid-' + colorId);
-    const files = input.files;
+    const newFiles = input.files;
     
-    if (!files || files.length === 0) return;
+    if (!newFiles || newFiles.length === 0) return;
     
     // Eliminar mensaje de "Sin imágenes" si existe
     const emptyMsg = grid.querySelector('.empty-images-mini');
@@ -874,14 +974,57 @@ function previsualizarNuevasImagenes(input, colorId) {
         emptyMsg.remove();
     }
     
-    // Agregar previsualizaciones
-    Array.from(files).forEach((file, index) => {
+    // ACUMULAR archivos en lugar de reemplazar
+    // Obtener archivos existentes del input (si los hay)
+    const dt = new DataTransfer();
+    
+    // Primero agregar los archivos que ya estaban
+    if (input.dataset.currentFiles) {
+        const existingFiles = JSON.parse(input.dataset.currentFiles);
+        // Los archivos anteriores ya están en el input, solo agregamos los nuevos
+    }
+    
+    // Calcular el índice inicial para los nuevos archivos
+    const indexInicial = grid.querySelectorAll('.nueva-imagen').length;
+    
+    // Agregar TODOS los archivos (existentes + nuevos) al DataTransfer
+    const todosLosArchivos = [];
+    
+    // Primero los que ya existían en el input (si input.dataset.allFiles existe)
+    if (input.dataset.allFiles) {
+        const archivosAnteriores = JSON.parse(input.dataset.allFiles);
+        archivosAnteriores.forEach(f => todosLosArchivos.push(f));
+    }
+    
+    // Luego los nuevos archivos seleccionados
+    Array.from(newFiles).forEach(file => todosLosArchivos.push(file));
+    
+    // Reconstruir el DataTransfer con TODOS los archivos
+    todosLosArchivos.forEach(file => {
+        dt.items.add(file);
+    });
+    
+    // Actualizar el input con todos los archivos acumulados
+    input.files = dt.files;
+    
+    // Guardar referencia para próxima selección
+    input.dataset.allFiles = JSON.stringify(todosLosArchivos.map((f, i) => ({
+        name: f.name,
+        size: f.size,
+        type: f.type,
+        index: indexInicial + i
+    })));
+    
+    // Agregar previsualizaciones SOLO de los archivos NUEVOS
+    Array.from(newFiles).forEach((file, idx) => {
         const reader = new FileReader();
+        const fileIndex = indexInicial + idx;
         
         reader.onload = function(e) {
             const div = document.createElement('div');
             div.className = 'imagen-mini-item nueva-imagen';
             div.dataset.isNew = 'true';
+            div.dataset.fileIndex = fileIndex;
             div.innerHTML = `
                 <img src="${e.target.result}" alt="Nueva imagen">
                 <span class="mini-badge" style="background: #10b981;"><i class="fas fa-plus"></i> Nueva</span>
@@ -897,29 +1040,58 @@ function previsualizarNuevasImagenes(input, colorId) {
         
         reader.readAsDataURL(file);
     });
+    
+    console.log('Total de archivos acumulados para color ' + colorId + ':', input.files.length);
 }
 
 // Remover nueva imagen antes de guardar
 function removerNuevaImagen(btn, colorId) {
     const item = btn.closest('.imagen-mini-item');
     const grid = item.closest('.imagenes-mini-grid');
-    const index = Array.from(grid.querySelectorAll('.nueva-imagen')).indexOf(item);
+    const fileIndex = parseInt(item.dataset.fileIndex);
     
-    // Limpiar el input file
+    // Reconstruir el input file sin el archivo eliminado
     const input = document.getElementById('file-' + colorId);
-    const dt = new DataTransfer();
-    
-    Array.from(input.files).forEach((file, i) => {
-        if (i !== index) {
-            dt.items.add(file);
+    if (input && input.files.length > 0) {
+        const dt = new DataTransfer();
+        const nuevosArchivos = [];
+        
+        // Reconstruir sin el archivo eliminado
+        Array.from(input.files).forEach((file, i) => {
+            if (i !== fileIndex) {
+                dt.items.add(file);
+                nuevosArchivos.push(file);
+            }
+        });
+        
+        input.files = dt.files;
+        
+        // Actualizar dataset
+        if (nuevosArchivos.length > 0) {
+            input.dataset.allFiles = JSON.stringify(nuevosArchivos.map((f, i) => ({
+                name: f.name,
+                size: f.size,
+                type: f.type,
+                index: i
+            })));
+        } else {
+            delete input.dataset.allFiles;
         }
-    });
+        
+        console.log('Removida imagen en índice', fileIndex, 'Archivos restantes:', input.files.length);
+    }
     
-    input.files = dt.files;
+    // Eliminar el elemento visual
     item.remove();
     
-    // Si no quedan imágenes, mostrar mensaje
-    if (grid.children.length === 0) {
+    // Reindexar las imágenes nuevas restantes
+    grid.querySelectorAll('.nueva-imagen').forEach((img, newIndex) => {
+        img.dataset.fileIndex = newIndex;
+    });
+    
+    // Si no quedan imágenes (ni existentes ni nuevas), mostrar mensaje
+    const todasLasImagenes = grid.querySelectorAll('.imagen-mini-item');
+    if (todasLasImagenes.length === 0) {
         grid.innerHTML = `
             <div class="empty-images-mini">
                 <i class="fas fa-image"></i>
@@ -936,15 +1108,21 @@ function marcarImagenParaEliminar(imagenId, btn) {
     if (item.classList.contains('marcada-eliminar')) {
         // Desmarcar
         item.classList.remove('marcada-eliminar');
-        imagenesAEliminar = imagenesAEliminar.filter(id => id !== imagenId);
+        // Filtrar correctamente por ID numérico
+        imagenesAEliminar = imagenesAEliminar.filter(id => parseInt(id) !== parseInt(imagenId));
         btn.innerHTML = '<i class="fas fa-times"></i>';
         btn.title = 'Eliminar';
+        console.log('Desmarcada imagen ID:', imagenId, 'Array actual:', imagenesAEliminar);
     } else {
         // Marcar
         item.classList.add('marcada-eliminar');
-        imagenesAEliminar.push(imagenId);
+        // Asegurar que el ID no esté ya en el array
+        if (!imagenesAEliminar.includes(imagenId)) {
+            imagenesAEliminar.push(imagenId);
+        }
         btn.innerHTML = '<i class="fas fa-undo"></i>';
         btn.title = 'Deshacer';
+        console.log('Marcada imagen ID:', imagenId, 'Array actual:', imagenesAEliminar);
     }
     
     // Actualizar input hidden
