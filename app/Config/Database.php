@@ -49,6 +49,8 @@ class Database extends Config
             'datetime' => 'Y-m-d H:i:s',
             'time'     => 'H:i:s',
         ],
+        // Zona horaria de Perú para MySQL/MariaDB
+        'DBInit'       => "SET time_zone = '-05:00'",
     ];
 
     //    /**

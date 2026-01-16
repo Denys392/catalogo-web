@@ -52,9 +52,23 @@ class Perfil extends BaseController
         // Validaciones
         $rules = [
             'username' => 'required|min_length[3]|max_length[30]|alpha_numeric',
+            'email' => 'required|valid_email',
         ];
         
-        if (! $this->validate($rules)) {
+        $messages = [
+            'username' => [
+                'required' => 'El nombre de usuario es obligatorio',
+                'min_length' => 'El nombre de usuario debe tener al menos 3 caracteres',
+                'max_length' => 'El nombre de usuario no puede exceder 30 caracteres',
+                'alpha_numeric' => 'El nombre de usuario solo puede contener letras y números',
+            ],
+            'email' => [
+                'required' => 'El correo electrónico es obligatorio',
+                'valid_email' => 'Debe ingresar un correo electrónico válido',
+            ],
+        ];
+        
+        if (! $this->validate($rules, $messages)) {
             return redirect()->back()
                 ->withInput()
                 ->with('errors', $this->validator->getErrors());
@@ -62,20 +76,42 @@ class Perfil extends BaseController
         
         $user = auth()->user();
         $users = auth()->getProvider();
+        $db = \Config\Database::connect();
         
         // Verificar si el username ya existe (excepto el actual)
-        $existingUser = $users->where('username', $this->request->getPost('username'))
+        $existingUsername = $users->where('username', $this->request->getPost('username'))
             ->where('id !=', $user->id)
             ->first();
         
-        if ($existingUser) {
+        if ($existingUsername) {
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'El nombre de usuario ya está en uso');
         }
         
-        // Actualizar
+        // Verificar si el email ya existe en auth_identities (excepto el actual)
+        $emailNuevo = $this->request->getPost('email');
+        $existingEmail = $db->table('auth_identities')
+            ->where('type', 'email_password')
+            ->where('secret', $emailNuevo)
+            ->where('user_id !=', $user->id)
+            ->get()
+            ->getRow();
+        
+        if ($existingEmail) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'El correo electrónico ya está en uso');
+        }
+        
+        // Actualizar username en users
         $user->username = $this->request->getPost('username');
+        
+        // Actualizar email en auth_identities
+        $db->table('auth_identities')
+            ->where('user_id', $user->id)
+            ->where('type', 'email_password')
+            ->update(['secret' => $emailNuevo, 'updated_at' => date('Y-m-d H:i:s')]);
         
         if ($users->save($user)) {
             return redirect()->to('/user/perfil')
@@ -97,7 +133,21 @@ class Perfil extends BaseController
             'password_confirmar' => 'required|matches[password_nuevo]',
         ];
         
-        if (!$this->validate($rules)) {
+        $messages = [
+            'password_actual' => [
+                'required' => 'La contraseña actual es obligatoria',
+            ],
+            'password_nuevo' => [
+                'required' => 'La nueva contraseña es obligatoria',
+                'min_length' => 'La nueva contraseña debe tener al menos 8 caracteres',
+            ],
+            'password_confirmar' => [
+                'required' => 'Debe confirmar la nueva contraseña',
+                'matches' => 'Las contraseñas no coinciden',
+            ],
+        ];
+        
+        if (!$this->validate($rules, $messages)) {
             return redirect()->back()
                 ->with('errors', $this->validator->getErrors());
         }

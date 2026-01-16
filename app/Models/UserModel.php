@@ -68,8 +68,8 @@ class UserModel extends ShieldUserModel
             'status' => $user->status,
             'status_message' => $user->status_message,
             'active' => $user->active,
-            'last_active' => $user->last_active ?  $user->last_active->format('Y-m-d H: i:s') : null,
-            'created_at' => $user->created_at ? $user->created_at->format('Y-m-d H:i: s') : null,
+            'last_active' => $user->last_active ? $user->last_active->format('Y-m-d H:i:s') : null,
+            'created_at' => $user->created_at ? $user->created_at->format('Y-m-d H:i:s') : null,
             'updated_at' => $user->updated_at ? $user->updated_at->format('Y-m-d H:i:s') : null,
         ];
     }
