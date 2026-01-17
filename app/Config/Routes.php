@@ -97,6 +97,18 @@ $routes->group('user', ['namespace' => 'App\Controllers', 'filter' => 'session']
     });
     
     // ============================================
+    // GESTIÓN DE CATEGORÍAS
+    // ============================================
+    $routes->group('categorias', ['filter' => 'permisos:categoria.panel'], function($routes) {
+        $routes->get('/', 'Admin\Categorias::index');
+        $routes->get('crear', 'Admin\Categorias::crear', ['filter' => 'permisos:categoria.crear']);
+        $routes->post('guardar', 'Admin\Categorias::guardar', ['filter' => 'permisos:categoria.crear']);
+        $routes->get('editar/(:num)', 'Admin\Categorias::editar/$1', ['filter' => 'permisos:categoria.editar']);
+        $routes->post('actualizar/(:num)', 'Admin\Categorias::actualizar/$1', ['filter' => 'permisos:categoria.editar']);
+        $routes->post('eliminar/(:num)', 'Admin\Categorias::eliminar/$1', ['filter' => 'permisos:categoria.eliminar']);
+    });
+    
+    // ============================================
     // GESTIÓN DE USUARIOS (solo dueño/dev)
     // ============================================
     $routes->group('usuarios', ['filter' => 'permisos:usuario.panel'], function($routes) {
