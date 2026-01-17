@@ -262,7 +262,7 @@
                     
                     <?php if (tiene_permiso('vestido.eliminar')): ?>
                     <div class="danger-zone">
-                        <button type="button" class="btn btn-danger-outline" onclick="confirmarEliminar()">
+                        <button type="button" class="btn btn-danger" onclick="confirmarEliminar()">
                             <i class="fas fa-trash"></i> Eliminar Vestido Completo
                         </button>
                     </div>
@@ -533,11 +533,12 @@
 }
 
 .color-dot-inline {
-    width:  24px;
-    height: 24px;
+    width:  28px;
+    height: 28px;
     border-radius:  50%;
-    border: 2px solid white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--border-color), 0 2px 8px rgba(0,0,0,0.2);
+    flex-shrink: 0;
 }
 
 .color-name {
@@ -548,12 +549,13 @@
 }
 
 .btn-add-images {
-    padding: 6px 12px;
-    border: none;
-    background: var(--primary-color);
+    padding: 8px 14px;
+    border: 2px solid var(--primary-dark);
+    background: var(--primary-dark);
     color: white;
     border-radius: 6px;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -562,7 +564,9 @@
 }
 
 .btn-add-images:hover {
-    background: #4338ca;
+    background: transparent;
+    color: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
 .file-hidden {

@@ -325,15 +325,23 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s;
+    background: white;
 }
 
 .color-chip:hover {
     border-color: var(--primary-color);
     background: var(--bg-light);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.color-chip input:checked ~ .color-dot {
+.color-chip input:checked + .color-dot {
     box-shadow: 0 0 0 3px var(--primary-color);
+}
+
+.color-chip input:checked ~ .color-name-mini {
+    font-weight: 600;
+    color: var(--primary-color);
 }
 
 .color-chip input {
@@ -341,12 +349,13 @@
 }
 
 .color-dot {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    border: 2px solid white;
-    box-shadow: 0 0 0 1px var(--border-color);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--border-color), 0 2px 8px rgba(0,0,0,0.2);
     transition: all 0.3s;
+    flex-shrink: 0;
 }
 
 .color-name-mini {
@@ -416,11 +425,12 @@
 }
 
 .color-dot-inline {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    border: 2px solid white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--border-color), 0 2px 8px rgba(0,0,0,0.2);
+    flex-shrink: 0;
 }
 
 .color-name {
@@ -429,18 +439,24 @@
 }
 
 .btn-add-images-inline {
-    padding: 6px 12px;
-    background: var(--primary-color);
+    padding: 8px 14px;
+    background: var(--primary-dark);
     color: white;
-    border: none;
+    border: 2px solid var(--primary-dark);
     border-radius: 6px;
     cursor: pointer;
     font-size: 13px;
+    font-weight: 500;
     transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .btn-add-images-inline:hover {
-    background: var(--primary-dark);
+    background: transparent;
+    color: var(--primary-dark);
+    border-color: var(--primary-dark);
 }
 
 .file-hidden {

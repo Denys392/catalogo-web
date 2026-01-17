@@ -17,6 +17,21 @@
     </div>
 </div>
 
+<!-- Alertas -->
+<?php if (session()->has('success')): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i><?= session('success') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<?php if (session()->has('error')): ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i><?= session('error') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
 <!-- Listado de Vestidos -->
 <?php if (empty($vestidos)): ?>
     <div class="card">
@@ -93,9 +108,9 @@
             <div class="vestido-acciones">
                 <?php if (tiene_permiso('vestido.editar')): ?>
                 <a href="<?= base_url('user/vestidos/editar/' . $vestido['id']) ?>" 
-                   class="btn btn-sm btn-secondary"
+                   class="btn btn-sm btn-primary"
                    title="Editar vestido">
-                    Editar
+                    <i class="fas fa-edit"></i> Editar
                 </a>
                 <?php endif; ?>
                 
@@ -105,8 +120,9 @@
                       style="display: inline;">
                     <?= csrf_field() ?>
                     <button type="submit" 
-                            class="btn btn-sm <?= $vestido['estado'] == 1 ? 'btn-warning' : 'btn-success' ?>"
+                            class="btn btn-sm <?= $vestido['estado'] == 1 ? 'btn-estado-activo' : 'btn-estado-inactivo' ?>"
                             title="<?= $vestido['estado'] == 1 ? 'Desactivar' : 'Activar' ?>">
+                            <i class="fas fa-<?= $vestido['estado'] == 1 ? 'toggle-on' : 'toggle-off' ?>"></i>
                             <?= $vestido['estado'] == 1 ? 'Desactivar' : 'Activar' ?>
                     </button>
                 </form>
@@ -115,14 +131,14 @@
                 <?php if (tiene_permiso('vestido.eliminar')): ?>
                 <form action="<?= base_url('user/vestidos/eliminar/' .$vestido['id']) ?>" 
                       method="POST" 
-                      style="display:  inline;"
-                      onsubmit="return confirmarEliminacion('¿Estás seguro de eliminar este vestido? ')">
+                      style="display:  inline;">
                     <?= csrf_field() ?>
-                    <button type="submit" 
-                            class="btn btn-sm btn-danger"
+                    <button type="button" 
+                            class="btn btn-sm btn-danger btn-eliminar-vestido"
+                            data-id="<?= $vestido['id'] ?>"
+                            data-nombre="<?= esc($vestido['nombre']) ?>"
                             title="Eliminar vestido">
-                        Eliminar
-                        <i class="fas fa-trash"></i>
+                        <i class="fas fa-trash"></i> Eliminar
                     </button>
                 </form>
                 <?php endif; ?>
@@ -142,429 +158,37 @@
 
 <?= $this->endSection() ?>
 
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('css/vestidos.css') ?>">
+<?= $this->endSection() ?>
+
 <?= $this->section('scripts') ?>
-<style>
-/* ============================================
-   GRID DE VESTIDOS
-   ============================================ */
-.vestidos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
-    margin-top:  24px;
-}
-
-/* ============================================
-   CARD DE VESTIDO
-   ============================================ */
-.vestido-card {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.vestido-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    transform: translateY(-4px);
-}
-
-/* ============================================
-   IMAGEN DEL VESTIDO
-   ============================================ */
-.vestido-imagen {
-    position: relative;
-    width: 100%;
-    height:  280px;
-    overflow: hidden;
-    background: #f8f9fa;
-}
-
-.vestido-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.vestido-card:hover .vestido-imagen img {
-    transform: scale(1.05);
-}
-
-.no-imagen {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    color: #dee2e6;
-}
-
-.no-imagen i {
-    font-size: 64px;
-    margin-bottom: 12px;
-}
-
-.no-imagen p {
-    margin:  0;
-    font-size: 14px;
-    color: #adb5bd;
-}
-
-.vestido-estado {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-}
-
-/* ============================================
-   INFORMACIÓN DEL VESTIDO
-   ============================================ */
-.vestido-info {
-    padding: 20px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap:  12px;
-}
-
-.vestido-nombre {
-    font-size: 18px;
-    font-weight:  600;
-    color: #2c3e50;
-    margin:  0;
-    line-height: 1.3;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.vestido-codigo {
-    font-size: 13px;
-    color: #6c757d;
-    margin:  0;
-    font-weight: 500;
-}
-
-.vestido-categoria {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: #495057;
-    margin: 0;
-    padding: 6px 12px;
-    background: #f8f9fa;
-    border-radius: 6px;
-    width: fit-content;
-}
-
-.vestido-categoria i {
-    color: #6c757d;
-}
-
-/* ============================================
-   COLORES
-   ============================================ */
-.vestido-colores {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.vestido-colores .label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #495057;
-}
-
-.color-palette {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.color-dot {
-    width: 28px;
-    height: 28px;
-    border-radius:  50%;
-    border: 2px solid white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.color-dot:hover {
-    transform: scale(1.15);
-}
-
-.color-more {
-    font-size: 12px;
-    color: #6c757d;
-    font-weight: 600;
-    padding: 4px 8px;
-    background: #e9ecef;
-    border-radius: 12px;
-}
-
-/* ============================================
-   TALLAS
-   ============================================ */
-.vestido-tallas {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.vestido-tallas .label {
-    font-size: 13px;
-    font-weight: 600;
-    color:  #495057;
-}
-
-.tallas-container {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.badge-talla {
-    padding:  6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    background: #e7f3ff;
-    color: #0066cc;
-    border-radius:  6px;
-}
-
-/* ============================================
-   BADGES
-   ============================================ */
-.badge {
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.badge-success {
-    background: #d4edda;
-    color:  #155724;
-}
-
-.badge-secondary {
-    background:  #e2e3e5;
-    color: #383d41;
-}
-
-/* ============================================
-   ACCIONES
-   ============================================ */
-.vestido-acciones {
-    padding: 16px 20px;
-    background: #f8f9fa;
-    border-top: 1px solid #e9ecef;
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-}
-
-.btn {
-    padding: 8px 16px;
-    border-radius: 6px;
-    border: none;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.btn-sm {
-    padding: 8px 12px;
-    font-size: 13px;
-}
-
-.btn-secondary {
-    background: #6c757d;
-    color: white;
-}
-
-.btn-secondary:hover {
-    background: #5a6268;
-    transform: translateY(-2px);
-}
-
-.btn-warning {
-    background: #ffc107;
-    color: #212529;
-}
-
-.btn-warning:hover {
-    background: #e0a800;
-    transform:  translateY(-2px);
-}
-
-.btn-success {
-    background: #28a745;
-    color: white;
-}
-
-.btn-success:hover {
-    background: #218838;
-    transform: translateY(-2px);
-}
-
-.btn-danger {
-    background: #dc3545;
-    color: white;
-}
-
-.btn-danger:hover {
-    background: #c82333;
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: var(--primary-color, #007bff);
-    color: white;
-}
-
-.btn-primary:hover {
-    background: var(--primary-dark, #0056b3);
-}
-
-/* ============================================
-   PAGINACIÓN
-   ============================================ */
-.pagination-wrapper {
-    margin-top: 40px;
-    display: flex;
-    justify-content: center;
-    padding-bottom: 20px;
-}
-
-.pagination {
-    display: flex;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin:  0;
-}
-
-.page-item {
-    margin: 0;
-}
-
-.page-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 42px;
-    height: 42px;
-    padding: 0 14px;
-    border: 2px solid #e9ecef;
-    border-radius: 8px;
-    background: white;
-    color: #495057;
-    text-decoration:  none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s;
-    cursor: pointer;
-}
-
-.page-link:hover {
-    background: #e7f3ff;
-    border-color: #0066cc;
-    color: #0066cc;
-    transform: translateY(-2px);
-}
-
-.page-item.active .page-link {
-    background: var(--primary-color, #007bff);
-    border-color: var(--primary-color, #007bff);
-    color: white;
-    cursor: default;
-}
-
-.page-item.active .page-link:hover {
-    transform: none;
-}
-
-.page-item.disabled .page-link {
-    background: #f8f9fa;
-    color: #adb5bd;
-    cursor:  not-allowed;
-    border-color: #e9ecef;
-}
-
-.page-item.disabled .page-link:hover {
-    transform: none;
-    background: #f8f9fa;
-    border-color: #e9ecef;
-}
-
-.page-link i {
-    font-size: 12px;
-}
-
-/* ============================================
-   RESPONSIVE
-   ============================================ */
-@media (max-width: 1200px) {
-    .vestidos-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 20px;
-    }
-}
-
-@media (max-width:  768px) {
-    .vestidos-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 16px;
-    }
-    
-    .vestido-imagen {
-        height: 220px;
-    }
-    
-    .vestido-acciones {
-        flex-wrap: wrap;
-    }
-    
-    .page-header h1 {
-        font-size: 24px;
-    }
-}
-
-@media (max-width:  480px) {
-    .vestidos-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .page-header > div {
-        flex-direction: column;
-        gap: 16px;
-        align-items: flex-start ! important;
-    }
-}
-</style>
-
 <script>
-function confirmarEliminacion(mensaje) {
-    return confirm(mensaje);
-}
+document.addEventListener('DOMContentLoaded', function() {
+    // Manejar eliminación de vestidos
+    document.querySelectorAll('.btn-eliminar-vestido').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const form = this.closest('form');
+            const id = this.dataset.id;
+            const nombre = this.dataset.nombre;
+            
+            Swal.fire({
+                title: '¿Eliminar vestido?',
+                html: `¿Estás seguro de eliminar el vestido <strong>${nombre}</strong>?<br><small class="text-muted">Esta acción no se puede deshacer.</small>`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
+});
 </script>
 <?= $this->endSection() ?>

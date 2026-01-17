@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="<?= base_url('css/layout.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/admin.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
+    
+    <!-- CSS Específicos de cada vista -->
+    <?= $this->renderSection('styles') ?>
 </head>
 <body class="admin-body">
     
