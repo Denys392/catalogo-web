@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'Catálogo de Vestidos') ?></title>
     
-    <!-- CSS -->
+    <!-- CSS Base -->
+    <link rel="stylesheet" href="<?= base_url('css/base.css') ?>">
+    
+    <!-- CSS Específicos -->
     <link rel="stylesheet" href="<?= base_url('css/layout.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/home.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/producto.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/catalogo.css') ?>">
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     

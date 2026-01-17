@@ -1,0 +1,239 @@
+/**
+ * BASE.CSS - Estilos compartidos para todo el sitio
+ * Este archivo debe cargarse PRIMERO antes que cualquier otro CSS
+ */
+
+/** Fuentes de letra importadas de Google Fonts **/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* ==================== VARIABLES CSS ==================== */
+:root {
+    /* Colores principales */
+    --color-primary: #C7A17A;
+    --primary: #C7A17A;
+    --color-primary-dark: #A68968;
+    --primary-dark: #A68968;
+    --color-primary-light: #E8DDD0;
+    --primary-light: #E8DDD0;
+    
+    /* Colores secundarios */
+    --color-secondary: #FAF8F5;
+    --bg: #FAF8F5;
+    --color-text: #2C2C2C;
+    --text: #2C2C2C;
+    --color-text-light: #6B6B6B;
+    --text-light: #6B6B6B;
+    
+    /* Colores básicos */
+    --color-white: #FFFFFF;
+    --white: #FFFFFF;
+    --color-border: #E8E2D9;
+    --border: #E8E2D9;
+    --color-bg: #FAF8F5;
+    
+    /* Colores de estado */
+    --success: #28A745;
+    --success-color: #28A745;
+    --danger: #DC3545;
+    --danger-color: #DC3545;
+    --warning: #FFC107;
+    --warning-color: #FFC107;
+    --info: #17A2B8;
+    --info-color: #17A2B8;
+    
+    /* Colores de fondo admin */
+    --bg-light: #F5F5F5;
+    --bg-white: #FFFFFF;
+    --bg-dark: #2C2C2C;
+    --secondary-color: #2C2C2C;
+    --secondary-light: #6B6B6B;
+    --border-color: #E0E0E0;
+    
+    /* Tipografía */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* Espaciado */
+    --space-xs: 5px;
+    --space-sm: 10px;
+    --space-md: 15px;
+    --space-lg: 20px;
+    --space-xl: 30px;
+    --space-2xl: 40px;
+    --space-3xl: 60px;
+    --space-4xl: 80px;
+    
+    /* Espaciado admin (alias) */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+    
+    /* Sombras */
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+    
+    /* Border radius */
+    --radius: 8px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transiciones */
+    --transition: 0.3s ease;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Layout admin */
+    --sidebar-width: 250px;
+    --sidebar-collapsed: 60px;
+    --header-height: 60px;
+}
+
+/* ==================== RESET Y BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* ==================== TIPOGRAFÍA ==================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+section h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+section .subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-text-light);
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+section p {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--color-text-light);
+    line-height: 1.8;
+}
+
+/* ==================== UTILIDADES ==================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.padded {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--color-white);
+}
+
+.btn-center {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-none {
+    display: none;
+}
+
+/* ==================== BOTONES BASE ==================== */
+.btn-primary,
+.btn-secondary,
+.btn-ver-mas {
+    display: inline-block;
+    padding: 14px 40px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--color-primary);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-ver-mas {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 12px 30px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.btn-ver-mas:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}

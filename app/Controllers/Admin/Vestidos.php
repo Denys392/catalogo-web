@@ -56,16 +56,8 @@ class Vestidos extends BaseController
             ->get()
             ->getRowArray();
         
-        $primeraImagen = $db->query("
-            SELECT i.ruta 
-            FROM imagenes i
-            INNER JOIN vestido_colores vc ON vc.id = i.vestido_color_id
-            WHERE vc.vestido_id = ? 
-            ORDER BY i.orden ASC
-            LIMIT 1
-        ", [$vestido['id']])->getRowArray();
-        
-        $vestido['imagen_principal'] = $primeraImagen['ruta'] ?? null;
+        // Usar la imagen de portada del vestido si existe
+        $vestido['imagen_principal'] = $vestido['imagen_portada_vestido'] ?? null;
         
         $vestido['colores'] = $db->query("
             SELECT c.nombre, c.hex

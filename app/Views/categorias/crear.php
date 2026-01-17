@@ -124,12 +124,12 @@ document.addEventListener('DOMContentLoaded', function() {
         return texto
             .toLowerCase()
             .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Eliminar acentos
-            .replace(/ñ/g, 'n') // Reemplazar ñ
-            .replace(/[^a-z0-9\s-]/g, '') // Solo letras, números, espacios y guiones
+            .replace(/ñ/g, 'n')
+            .replace(/[^a-z0-9\s-]/g, '') 
             .trim()
-            .replace(/\s+/g, '-') // Espacios a guiones
-            .replace(/-+/g, '-') // Múltiples guiones a uno solo
-            .replace(/^-+|-+$/g, ''); // Eliminar guiones al inicio y final
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-') 
+            .replace(/^-+|-+$/g, '');
     }
     
     // Auto-generar slug mientras se escribe el nombre

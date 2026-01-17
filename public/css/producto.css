@@ -1,17 +1,7 @@
-/** Página de Detalle de Producto - Estilo minimalista **/
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat: wght@300;400;500;600&display=swap');
-
-:root {
-    --color-primary: #C7A17A;
-    --color-primary-dark: #A68968;
-    --color-text: #2C2C2C;
-    --color-text-light: #6B6B6B;
-    --color-border: #E8E2D9;
-    --color-white: #FFFFFF;
-    --color-bg: #FAF8F5;
-    --font-heading: 'Cormorant Garamond', serif;
-    --font-body: 'Montserrat', sans-serif;
-}
+/**
+ * PRODUCTO.CSS - Página de detalle de producto
+ * Requiere: base.css (carga primero las variables y reset)
+ */
 
 /* ===== CONTENEDOR PRINCIPAL ===== */
 .producto-container {
