@@ -99,7 +99,7 @@ class Dashboard extends BaseController
             $accesos[] = [
                 'titulo' => 'Gestionar Vestidos',
                 'descripcion' => 'Ver y editar catálogo',
-                'icono' => '👗',
+                'icono' => '<i class="fas fa-tshirt"></i>',
                 'url' => base_url('user/vestidos'),
                 'color' => 'pink'
             ];
@@ -110,7 +110,7 @@ class Dashboard extends BaseController
             $accesos[] = [
                 'titulo' => 'Nuevo Vestido',
                 'descripcion' => 'Agregar al catálogo',
-                'icono' => '➕',
+                'icono' => '<i class="fas fa-plus-circle"></i>',
                 'url' => base_url('user/vestidos/crear'),
                 'color' => 'green'
             ];
@@ -121,7 +121,7 @@ class Dashboard extends BaseController
             $accesos[] = [
                 'titulo' => 'Categorías',
                 'descripcion' => 'Gestionar categorías',
-                'icono' => '📁',
+                'icono' => '<i class="fas fa-folder-open"></i>',
                 'url' => base_url('user/categorias'),
                 'color' => 'blue'
             ];
@@ -132,7 +132,7 @@ class Dashboard extends BaseController
             $accesos[] = [
                 'titulo' => 'Gestionar Usuarios',
                 'descripcion' => 'Administrar accesos',
-                'icono' => '👥',
+                'icono' => '<i class="fas fa-users"></i>',
                 'url' => base_url('user/usuarios'),
                 'color' => 'purple'
             ];
@@ -142,7 +142,7 @@ class Dashboard extends BaseController
         $accesos[] = [
             'titulo' => 'Mi Perfil',
             'descripcion' => 'Ver mi información',
-            'icono' => '👤',
+            'icono' => '<i class="fas fa-user-circle"></i>',
             'url' => base_url('user/perfil'),
             'color' => 'gray'
         ];

@@ -17,6 +17,7 @@
     <!-- CSS Específicos -->
     <link rel="stylesheet" href="<?= base_url('css/layout.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/admin.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
 </head>
 <body class="admin-body">
     
