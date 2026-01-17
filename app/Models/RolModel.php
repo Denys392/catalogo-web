@@ -2,67 +2,42 @@
 
 namespace App\Models;
 
-use CodeIgniter\Shield\Models\UserModel as ShieldUserModel;
+use CodeIgniter\Model;
 
-class UserModel extends ShieldUserModel
+class RolModel extends Model
 {
+    protected $table = 'roles';
+    protected $primaryKey = 'id';
+    protected $allowedFields = ['nombre', 'descripcion'];
+    
     /**
-     * Obtener usuario con su email
+     * Obtener todos los roles
      */
-    public function getUserWithEmail(int $userId): ? array
+    public function getRoles(): array
     {
-        $user = $this->find($userId);
-        
-        if (!$user) {
-            return null;
-        }
-        
-        // Obtener email desde auth_identities
-        $identityModel = model('CodeIgniter\Shield\Models\UserIdentityModel');
-        $emailIdentity = $identityModel
-            ->where('user_id', $userId)
-            ->where('type', 'email_2fa')
-            ->first();
-        
-        $user['email'] = $emailIdentity ? $emailIdentity->secret : null;
-        
-        return $user;
+        return $this->findAll();
     }
     
     /**
-     * Obtener todos los usuarios con sus emails
+     * Obtener un rol por ID
      */
-    public function getAllWithEmails(): array
+    public function getRol(int $id): ?array
     {
-        $users = $this->findAll();
-        $identityModel = model('CodeIgniter\Shield\Models\UserIdentityModel');
-        
-        foreach ($users as &$user) {
-            $emailIdentity = $identityModel
-                ->where('user_id', $user['id'])
-                ->where('type', 'email_2fa')
-                ->first();
-            
-            $user['email'] = $emailIdentity ? $emailIdentity->secret : null;
-        }
-        
-        return $users;
+        return $this->find($id);
     }
     
     /**
-     * Crear usuario con email y password
+     * Obtener permisos de un rol
      */
-    public function crearUsuarioCompleto(array $data): bool
+    public function getPermisosRol(int $rolId): array
     {
-        $users = auth()->getProvider();
+        $db = \Config\Database::connect();
         
-        $user = new \CodeIgniter\Shield\Entities\User([
-            'username' => $data['username'],
-            'email' => $data['email'],
-            'password' => $data['password'],
-            'active' => $data['active'] ?? 1,
-        ]);
-
-        return $users->save($user);
+        return $db->table('rol_permisos rp')
+            ->select('p.id, p.clave, p.descripcion')
+            ->join('permisos p', 'p.id = rp.permiso_id')
+            ->where('rp.rol_id', $rolId)
+            ->get()
+            ->getResultArray();
     }
 }

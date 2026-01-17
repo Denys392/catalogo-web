@@ -70,7 +70,7 @@ class PermisoModel extends Model
         $agrupados = [];
         
         foreach ($permisos as $permiso) {
-            $partes = explode('. ', $permiso['clave']);
+            $partes = explode('.', $permiso['clave']);
             $categoria = $partes[0] ?? 'otros';
             
             if (!isset($agrupados[$categoria])) {
@@ -81,5 +81,44 @@ class PermisoModel extends Model
         }
         
         return $agrupados;
+    }
+    
+    /**
+     * Obtener todos los permisos disponibles por roles del usuario con su estado
+     */
+    public function getPermisosConEstado(int $userId): array
+    {
+        $db = \Config\Database::connect();
+        
+        // Obtener todos los permisos únicos de los roles del usuario
+        $permisosDeRoles = $db->table('usuario_roles ur')
+            ->select('p.id, p.clave, p.descripcion')
+            ->join('rol_permisos rp', 'rp.rol_id = ur.rol_id')
+            ->join('permisos p', 'p.id = rp.permiso_id')
+            ->where('ur.user_id', $userId)
+            ->groupBy('p.id')
+            ->get()
+            ->getResultArray();
+        
+        // Obtener excepciones de permisos del usuario (permisos desactivados)
+        $excepcionesPermisos = $db->table('usuario_permisos')
+            ->select('permiso_id, permitido')
+            ->where('user_id', $userId)
+            ->get()
+            ->getResultArray();
+        
+        // Crear array indexado por permiso_id
+        $excepciones = [];
+        foreach ($excepcionesPermisos as $excepcion) {
+            $excepciones[$excepcion['permiso_id']] = $excepcion['permitido'];
+        }
+        
+        // Agregar estado a cada permiso
+        foreach ($permisosDeRoles as &$permiso) {
+            // Si existe en usuario_permisos, usa ese valor, sino es 1 (activo por defecto)
+            $permiso['permitido'] = $excepciones[$permiso['id']] ?? 1;
+        }
+        
+        return $permisosDeRoles;
     }
 }

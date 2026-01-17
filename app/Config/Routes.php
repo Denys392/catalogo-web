@@ -103,8 +103,16 @@ $routes->group('user', ['namespace' => 'App\Controllers', 'filter' => 'session']
         $routes->get('/', 'Admin\Usuarios::index');
         $routes->get('crear', 'Admin\Usuarios::crear', ['filter' => 'permisos: usuario.crear']);
         $routes->post('guardar', 'Admin\Usuarios::guardar', ['filter' => 'permisos: usuario.crear']);
+        $routes->post('obtener-permisos-roles', 'Admin\Usuarios::obtenerPermisosPorRoles');
+        $routes->post('obtener-permisos-usuario', 'Admin\Usuarios::obtenerPermisosUsuario');
+        $routes->get('ver/(:num)', 'Admin\Usuarios::ver/$1');
         $routes->get('editar/(:num)', 'Admin\Usuarios::editar/$1');
         $routes->post('actualizar/(:num)', 'Admin\Usuarios::actualizar/$1');
+        $routes->post('cambiar-estado/(:num)', 'Admin\Usuarios::cambiarEstado/$1');
+        $routes->get('roles/(:num)', 'Admin\Usuarios::gestionarRoles/$1');
+        $routes->post('actualizar-roles/(:num)', 'Admin\Usuarios::actualizarRoles/$1');
+        $routes->get('permisos/(:num)', 'Admin\Usuarios::gestionarPermisos/$1');
+        $routes->post('actualizar-permisos/(:num)', 'Admin\Usuarios::actualizarPermisos/$1');
     });
     
     // ============================================
