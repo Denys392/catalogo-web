@@ -35,7 +35,12 @@
                     <div class="card-categoria">
                         <a href="<?= base_url('catalogo/categoria/' . esc($categoria['slug'])) ?>">
                             <div class="card-img-wrapper">
-                                <img src="<?= base_url('img/categoria/' . esc($categoria['slug'])) .".png"?>" 
+                                <?php 
+                                $imagenUrl = !empty($categoria['image_categoria']) 
+                                    ? base_url('uploads/categorias/' . esc($categoria['image_categoria']))
+                                    : base_url('img/categoria/' . esc($categoria['slug']) . '.png');
+                                ?>
+                                <img src="<?= $imagenUrl ?>" 
                                      alt="<?= esc($categoria['nombre']) ?>"
                                      onmouseover="cambiarTextoCategoria('<?= esc(strtolower($categoria['nombre']), 'js') ?>')"
                                      onmouseout="cambiarTextoCategoria('todas')">
@@ -144,11 +149,11 @@
         
         <div class="ubicacion-info">
             <p><strong>📍 Dirección:</strong></p>
-            <p>Jr. de la Unión 866, Cercado de Lima 15001</p>
-            <p>Galería El Virrey de Santa Fe</p>
+            <p><?= esc($direccion) ?></p>
+            <p><?= esc($referencia) ?></p>
             
             <div class="btn-center">
-                <a href="https://maps.app.goo.gl/ecUNqEkt2H3nA6Wr8" 
+                <a href="<?= esc($link_maps) ?>" 
                    target="_blank" 
                    class="btn-primary">
                     Ver en Google Maps

@@ -9,9 +9,9 @@ class WhatsApp extends BaseConfig
     /**
      * Número de WhatsApp de la tienda
      * Formato: código de país + número (sin + ni espacios ni guiones)
-     * Ejemplo: 51927657904 para Perú
+     * Ejemplo:  para Perú
      */
-    public string $numeroTienda = '927657904';
+    public string $numeroTienda = '0';
     
     /**
      * Nombre de la tienda
@@ -22,4 +22,19 @@ class WhatsApp extends BaseConfig
      * Mensaje de bienvenida predeterminado
      */
     public string $mensajeBienvenida = '¡Hola! Estoy interesado(a) en obtener más información. ';
+    
+    /**
+     * Dirección de la tienda
+     */
+    public string $direccion = 'Jr. de la Unión 866, Cercado de Lima 15001';
+    
+    /**
+     * Referencia de ubicación
+     */
+    public string $referencia = 'Galería El Virrey de Santa Fe';
+    
+    /**
+     * Enlace de Google Maps
+     */
+    public string $linkMaps = 'https://maps.app.goo.gl/ecUNqEkt2H3nA6Wr8';
 }

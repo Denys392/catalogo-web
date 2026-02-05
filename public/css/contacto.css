@@ -1,0 +1,225 @@
+/**
+ * CONTACTO.CSS - Página de contacto
+ * Requiere: base.css (carga primero las variables y reset)
+ */
+
+/* ===== INFORMACIÓN DE CONTACTO ===== */
+.contacto-info {
+    padding: 60px 0;
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contacto-card {
+    background: var(--color-white);
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.contacto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contacto-whatsapp {
+    border: 2px solid #25D366;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.contacto-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    border-radius: 50%;
+    color: var(--color-primary);
+}
+
+.contacto-whatsapp .contacto-icon {
+    background: #e7f9ef;
+    color: #25D366;
+}
+
+.contacto-card h3 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.contacto-card p {
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.contacto-card p:last-of-type {
+    margin-bottom: 25px;
+}
+
+/* Botones de contacto */
+.btn-contacto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: white;
+    border: 2px solid #25D366;
+}
+
+.btn-whatsapp:hover {
+    background: #20BA5A;
+    border-color: #20BA5A;
+    transform: scale(1.05);
+}
+
+.btn-contacto.btn-secondary {
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--color-primary);
+}
+
+.btn-contacto.btn-secondary:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+/* ===== CTA SECTION ===== */
+.contacto-cta {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+}
+
+.cta-box {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-box h2 {
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.cta-box p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-buttons .btn-primary,
+.cta-buttons .btn-secondary {
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cta-buttons .btn-primary {
+    background: white;
+    color: var(--color-primary);
+    border: 2px solid white;
+}
+
+.cta-buttons .btn-primary:hover {
+    background: transparent;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.cta-buttons .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.cta-buttons .btn-secondary:hover {
+    background: white;
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contacto-card {
+        padding: 30px 20px;
+    }
+
+    .cta-box h2 {
+        font-size: 28px;
+    }
+
+    .cta-box p {
+        font-size: 16px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contacto-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .contacto-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .contacto-card h3 {
+        font-size: 20px;
+    }
+
+    .cta-box h2 {
+        font-size: 24px;
+    }
+}

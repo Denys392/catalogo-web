@@ -68,31 +68,41 @@ class Home extends BaseController
             'vestidosDestacados' => $vestidosDestacados,
             'imagenesGaleria' => $imagenesGaleria,
             'whatsapp_numero' => $whatsappConfig->numeroTienda,
-            'whatsapp_nombre' => $whatsappConfig->nombreTienda
+            'whatsapp_nombre' => $whatsappConfig->nombreTienda,
+            'direccion' => $whatsappConfig->direccion,
+            'referencia' => $whatsappConfig->referencia,
+            'link_maps' => $whatsappConfig->linkMaps
         ];
 
         return view('home/index', $data);
     }
 
     /**
-     * Procesar vestidos para obtener su primera imagen
+     * Procesar vestidos para obtener su imagen de portada
      */
     private function procesarImagenesVestidos($vestidos, $vestidoColorModel, $imagenModel)
     {
         $resultado = [];
         
         foreach ($vestidos as $vestido) {
-            $vestidoColor = $vestidoColorModel->where('vestido_id', $vestido['id'])->first();
-            
-            $imagen = null;
-            if ($vestidoColor) {
-                $imagen = $imagenModel
-                    ->where('vestido_color_id', $vestidoColor['id'])
-                    ->orderBy('orden', 'ASC')
-                    ->first();
+            // Usar la imagen de portada del vestido si existe
+            if (!empty($vestido['imagen_portada_vestido'])) {
+                $vestido['imagen'] = $vestido['imagen_portada_vestido'];
+            } else {
+                // Fallback: buscar primera imagen de un color si no hay portada
+                $vestidoColor = $vestidoColorModel->where('vestido_id', $vestido['id'])->first();
+                
+                $imagen = null;
+                if ($vestidoColor) {
+                    $imagen = $imagenModel
+                        ->where('vestido_color_id', $vestidoColor['id'])
+                        ->orderBy('orden', 'ASC')
+                        ->first();
+                }
+                
+                $vestido['imagen'] = $imagen ? $imagen['ruta'] : 'placeholder.jpg';
             }
             
-            $vestido['imagen'] = $imagen ?  $imagen['ruta'] : 'placeholder.jpg';
             $resultado[] = $vestido;
         }
         

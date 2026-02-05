@@ -22,11 +22,55 @@ class Catalogo extends BaseController
     }
     public function index(){
         $vestidoModel = new VestidoModel();
+        $categoriaModel = new CategoriaModel();
+        $vestidoColorModel = new VestidoColorModel();
+        $imagenModel = new ImagenModel();
 
-        $data['vestidos'] = $vestidoModel
-            ->where('estado', 1)
-            ->orderBy('created_at', 'DESC')
-            ->findAll();
+        // Obtener todas las categorías
+        $categorias = $categoriaModel->findAll();
+
+        // Agrupar vestidos por categoría (máximo 3 por categoría)
+        $vestidosPorCategoria = [];
+        foreach ($categorias as $categoria) {
+            $vestidos = $vestidoModel
+                ->where('categoria_id', $categoria['id'])
+                ->where('estado', 1)
+                ->orderBy('created_at', 'DESC')
+                ->limit(3)
+                ->findAll();
+
+            // Procesar imágenes de portada solo si hay vestidos
+            if (!empty($vestidos)) {
+                foreach ($vestidos as &$vestido) {
+                    if (!empty($vestido['imagen_portada_vestido'])) {
+                        $vestido['imagen'] = $vestido['imagen_portada_vestido'];
+                    } else {
+                        $vestidoColor = $vestidoColorModel->where('vestido_id', $vestido['id'])->first();
+                        if ($vestidoColor) {
+                            $imagen = $imagenModel
+                                ->where('vestido_color_id', $vestidoColor['id'])
+                                ->orderBy('orden', 'ASC')
+                                ->first();
+                            $vestido['imagen'] = $imagen ? $imagen['ruta'] : 'placeholder.jpg';
+                        } else {
+                            $vestido['imagen'] = 'placeholder.jpg';
+                        }
+                    }
+                }
+                unset($vestido);
+            }
+
+            // Agregar categoría siempre, con o sin vestidos
+            $vestidosPorCategoria[] = [
+                'categoria' => $categoria,
+                'vestidos' => $vestidos
+            ];
+        }
+
+        $data = [
+            'vestidosPorCategoria' => $vestidosPorCategoria,
+            'title' => 'Catálogo - Tienda de Novias'
+        ];
 
         return view('catalogo/index', $data);
     }

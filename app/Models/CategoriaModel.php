@@ -9,5 +9,5 @@ class CategoriaModel extends Model
     protected $table = 'categorias';
     protected $primaryKey = 'id';
 
-    protected $allowedFields = ['nombre', 'slug'];
+    protected $allowedFields = ['nombre', 'slug', 'image_categoria'];
 }

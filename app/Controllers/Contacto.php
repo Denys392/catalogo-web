@@ -70,7 +70,11 @@ class Contacto extends BaseController
     {
         $data = [
             'title' => 'Contáctanos',
-            'whatsapp_numero' => $this->whatsappConfig->numeroTienda
+            'whatsapp_numero' => $this->whatsappConfig->numeroTienda,
+            'whatsapp_nombre' => $this->whatsappConfig->nombreTienda,
+            'direccion' => $this->whatsappConfig->direccion,
+            'referencia' => $this->whatsappConfig->referencia,
+            'link_maps' => $this->whatsappConfig->linkMaps
         ];
 
         return view('contacto/index', $data);
