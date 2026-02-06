@@ -23,6 +23,34 @@ class Usuarios extends BaseController
     }
 
     /**
+     * Verifica si un usuario tiene el rol 'dev'
+     */
+    private function usuarioEsDev(int $userId): bool
+    {
+        return $this->usuarioRolModel->tieneRol($userId, 'dev');
+    }
+    
+    /**
+     * Verifica si el usuario actual puede interactuar con el usuario objetivo
+     * El due\u00f1o no puede interactuar con usuarios dev
+     */
+    private function puedeInteractuarConUsuario(int $targetUserId): bool
+    {
+        // Si el usuario actual es dev, puede interactuar con todos
+        if (tiene_rol('dev')) {
+            return true;
+        }
+        
+        // Si el usuario actual es due\u00f1o y el objetivo es dev, NO puede interactuar
+        if (tiene_rol('dueno') && $this->usuarioEsDev($targetUserId)) {
+            return false;
+        }
+        
+        // En otros casos, puede interactuar
+        return true;
+    }
+
+    /**
      * Listado de usuarios
      */
     public function index()
@@ -32,8 +60,13 @@ class Usuarios extends BaseController
         $user = auth()->user();
         $userData = $this->userModel->getUserAsArray($user->id);
 
-        // Obtener todos los usuarios con sus emails
-        $usuarios = $this->userModel->getAllWithEmails();
+        // Si el usuario es dueño (no dev), excluir usuarios con rol 'dev'
+        if (tiene_rol('dueno') && !tiene_rol('dev')) {
+            $usuarios = $this->userModel->getAllWithEmailsExcludingRole('dev');
+        } else {
+            // El dev puede ver a todos
+            $usuarios = $this->userModel->getAllWithEmails();
+        }
         
         // Para cada usuario, obtener sus roles
         foreach ($usuarios as &$usuario) {
@@ -412,6 +445,12 @@ class Usuarios extends BaseController
         $user = auth()->user();
         $userData = $this->userModel->getUserAsArray($user->id);
 
+        // Verificar si puede interactuar con este usuario
+        if (!$this->puedeInteractuarConUsuario($id)) {
+            return redirect()->to('/user/usuarios')
+                ->with('error', 'No tienes permisos para editar este usuario');
+        }
+
         // Obtener usuario a editar
         $usuarioEditar = $this->userModel->getUserAsArray($id);
         
@@ -535,6 +574,12 @@ class Usuarios extends BaseController
         $user = auth()->user();
         $userData = $this->userModel->getUserAsArray($user->id);
 
+        // Verificar si puede interactuar con este usuario
+        if (!$this->puedeInteractuarConUsuario($id)) {
+            return redirect()->to('/user/usuarios')
+                ->with('error', 'No tienes permisos para gestionar roles de este usuario');
+        }
+
         $usuarioEditar = $this->userModel->getUserAsArray($id);
         
         if (!$usuarioEditar) {
@@ -594,7 +639,11 @@ class Usuarios extends BaseController
             return redirect()->to('/user/usuarios')
                 ->with('error', 'Solicitud inválida');
         }
-
+        // Verificar si puede interactuar con este usuario
+        if (!$this->puedeInteractuarConUsuario($id)) {
+            return redirect()->to('/user/usuarios')
+                ->with('error', 'No tienes permisos para actualizar roles de este usuario');
+        }
         $usuario = $this->userModel->find($id);
         
         if (!$usuario) {
@@ -721,6 +770,12 @@ class Usuarios extends BaseController
         $user = auth()->user();
         $userData = $this->userModel->getUserAsArray($user->id);
 
+        // Verificar si puede interactuar con este usuario
+        if (!$this->puedeInteractuarConUsuario($id)) {
+            return redirect()->to('/user/usuarios')
+                ->with('error', 'No tienes permisos para gestionar permisos de este usuario');
+        }
+
         $usuarioEditar = $this->userModel->getUserAsArray($id);
         
         if (!$usuarioEditar) {
@@ -768,6 +823,12 @@ class Usuarios extends BaseController
         if (strtolower($this->request->getMethod()) !== 'post') {
             return redirect()->to('/user/usuarios')
                 ->with('error', 'Solicitud inválida');
+        }
+
+        // Verificar si puede interactuar con este usuario
+        if (!$this->puedeInteractuarConUsuario($id)) {
+            return redirect()->to('/user/usuarios')
+                ->with('error', 'No tienes permisos para actualizar permisos de este usuario');
         }
 
         $usuario = $this->userModel->find($id);

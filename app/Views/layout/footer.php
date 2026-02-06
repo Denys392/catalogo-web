@@ -40,7 +40,7 @@
             <?php $whatsappConfig = config('WhatsApp'); ?>
             <ul class="footer-contact">
                 <li><?= esc($whatsappConfig->direccion) ?></li>
-                <li><?=whatsapp_numero()?></li>
+                <li><?= whatsapp_telefono_formateado() ?></li>
                 <li><?= esc($whatsappConfig->correo) ?></li>
             </ul>
         </div>

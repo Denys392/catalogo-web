@@ -48,6 +48,43 @@ class UserModel extends ShieldUserModel
     }
     
     /**
+     * Obtener todos los usuarios con sus emails, excluyendo aquellos con un rol específico
+     * @param string $rolExcluir Nombre del rol a excluir (ej: 'dev')
+     */
+    public function getAllWithEmailsExcludingRole(string $rolExcluir): array
+    {
+        $db = \Config\Database::connect();
+        
+        // Obtener IDs de usuarios con el rol a excluir
+        $usuariosExcluirIds = $db->table('usuario_roles ur')
+            ->select('ur.user_id')
+            ->join('roles r', 'r.id = ur.rol_id')
+            ->where('r.nombre', $rolExcluir)
+            ->get()
+            ->getResultArray();
+        
+        $idsExcluir = array_column($usuariosExcluirIds, 'user_id');
+        
+        // Obtener todos los usuarios excepto los excluidos
+        if (!empty($idsExcluir)) {
+            $users = $this->whereNotIn('id', $idsExcluir)->findAll();
+        } else {
+            $users = $this->findAll();
+        }
+        
+        // Agregar emails
+        foreach ($users as $user) {
+            $email = $this->getEmailFromIdentities($user->id);
+            
+            if ($email) {
+                $user->email = $email;
+            }
+        }
+        
+        return $users;
+    }
+    
+    /**
      * Obtener usuario como array (recomendado para vistas)
      */
     public function getUserAsArray(int $userId): ?array

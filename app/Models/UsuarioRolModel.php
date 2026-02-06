@@ -93,7 +93,7 @@ class UsuarioRolModel extends Model
         
         $rol = $db->table('usuario_roles ur')
             ->select('r.nombre')
-            ->join('roles r', 'r. id = ur.rol_id')
+            ->join('roles r', 'r.id = ur.rol_id')
             ->where('ur.user_id', $userId)
             ->where('r.nombre', $nombreRol)
             ->get()

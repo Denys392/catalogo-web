@@ -114,7 +114,7 @@ if (!function_exists('whatsapp_button')) {
 if (!function_exists('whatsapp_telefono_formateado')) {
     /**
      * Devuelve el número formateado para mostrar
-     * Ejemplo:  → +51 
+     * Ejemplo: 51987654321 → +51 987 654 321
      * 
      * @return string
      */
@@ -122,10 +122,13 @@ if (!function_exists('whatsapp_telefono_formateado')) {
     {
         $numero = whatsapp_numero();
         
-        if (strlen($numero) === 11 && substr($numero, 0, 1) === '9') {
+        // Si el número tiene 11 dígitos y empieza con 51 (Perú)
+        if (strlen($numero) === 11 && substr($numero, 0, 2) === '51') {
+            // Formato: +51 987 654 321
             return '+51 ' . substr($numero, 2, 3) . ' ' . substr($numero, 5, 3) . ' ' . substr($numero, 8);
         }
         
-        return '+51 ' . $numero;
+        // Si no, devolver con +51 por defecto
+        return '+' . $numero;
     }
 }

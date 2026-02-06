@@ -9,9 +9,9 @@ class WhatsApp extends BaseConfig
     /**
      * Número de WhatsApp de la tienda
      * Formato: código de país + número (sin + ni espacios ni guiones)
-     * Ejemplo:  para Perú
+     * Ejemplo: 51987654321 para Perú (+51 987 654 321)
      */
-    public string $numeroTienda = '0';
+    public string $numeroTienda = '51987654321';
     
     /**
      * Nombre de la tienda
