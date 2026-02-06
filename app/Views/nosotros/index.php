@@ -31,15 +31,15 @@
     <div class="container">
         <div class="grid-2">
             <div class="mision-card">
-                <div class="icon"></div>
+                <div class="icon"><i class="fas fa-bullseye"></i></div>
                 <h3>Misión</h3>
                 <p>
                     Brindar un servicio personalizado y de alta calidad en el diseño y confección de vestidos para
-                    ocasiones especiales, para superar las expectativas de nuestras clientas. 
+                    ocasiones especiales, para superar las expectativas de nuestras clientas.
                 </p>
             </div>
             <div class="vision-card">
-                <div class="icon"></div>
+                <div class="icon"><i class="fas fa-star"></i></div>
                 <h3>Visión</h3>
                 <p>
                     Queremos ser la tienda de referencia en Latinoamérica en vestidos de ocasión, destacando por nuestro
@@ -133,16 +133,16 @@
         <h2>Visítanos o Contáctanos</h2>
         <div class="grid-2">
             <div class="contacto-card">
-                <div class="contacto-icon">📍</div>
+                <div class="contacto-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <h4>Dirección</h4>
-                <p>Jr.  de la Unión 866<br>Cercado de Lima 15001<br>Galería El Virrey de Santa Fe</p>
-                <a href="https://www.google.com/maps/place/Galer%C3%ADa+El+Virrey+de+Santa+Fe/@-12.046930,-77.032115,15z" 
+                <p><?= esc($direccion) ?><br><?= esc($referencia) ?></p>
+                <a href="<?= esc($link_maps) ?>" 
                    target="_blank" 
                    class="btn-link">Ver en mapa →</a>
             </div>
 
             <div class="contacto-card">
-                <div class="contacto-icon"></div>
+                <div class="contacto-icon"><i class="fas fa-mobile-alt"></i></div>
                 <h4>Contáctanos</h4>
                 <p>
                     <strong>Teléfono:</strong><br>
@@ -150,9 +150,9 @@
                 </p>
                 <p>
                     <strong>Email:</strong><br>
-                    <a href="mailto:noviasconamor2@gmail. com">noviasconamor2@gmail.com</a>
+                    <a href="mailto:<?= esc($correo) ?>"><?= esc($correo) ?></a>
                 </p>
-                <a href="<?= whatsapp_url(null, '¡Hola! Quiero más información sobre sus vestidos. ') ?>" 
+                <a href="<?= whatsapp_url(null, '¡Hola! Quiero más información sobre sus vestidos.') ?>" 
                    target="_blank" 
                    class="btn-link">Enviar WhatsApp →</a>
             </div>

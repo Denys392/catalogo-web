@@ -71,7 +71,8 @@ class Home extends BaseController
             'whatsapp_nombre' => $whatsappConfig->nombreTienda,
             'direccion' => $whatsappConfig->direccion,
             'referencia' => $whatsappConfig->referencia,
-            'link_maps' => $whatsappConfig->linkMaps
+            'link_maps' => $whatsappConfig->linkMaps,
+            'correo' => $whatsappConfig->correo
         ];
 
         return view('home/index', $data);

@@ -138,4 +138,12 @@ $routes->group('user', ['namespace' => 'App\Controllers', 'filter' => 'session']
     });
 });
 
+// ============================================
+// RUTAS DE AUTENTICACIÓN PERSONALIZADAS
+// ============================================
+// Sobrescribir la ruta de login para usar nuestro controlador con throttling
+$routes->get('login', '\App\Controllers\Auth\LoginController::loginView', ['as' => 'login']);
+$routes->post('login', '\App\Controllers\Auth\LoginController::loginAction', ['filter' => 'login-throttle']);
+$routes->get('login/check-lock', '\App\Controllers\Auth\LoginController::checkLockStatus');
+
 service('auth')->routes($routes);

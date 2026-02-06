@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="<?= base_url('css/producto.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/catalogo.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/contacto.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/nosotros.css') ?>">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -29,7 +30,7 @@
         <!-- Logo -->
         <div class="logo">
             <a href="<?= base_url('/') ?>">
-                <img src="<?= base_url('img/logo.png') ?>" alt="Novias con Amor">
+                <img src="<?= base_url('img/Logo.png') ?>" alt="Novias con Amor">
             </a>
         </div>
 

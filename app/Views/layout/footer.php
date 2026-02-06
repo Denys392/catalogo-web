@@ -37,10 +37,11 @@
         <!-- Columna 4: Contacto -->
         <div class="footer-col">
             <h4>Contacto</h4>
+            <?php $whatsappConfig = config('WhatsApp'); ?>
             <ul class="footer-contact">
-                <li>Jr. de la Unión 866, Lima</li>
-                <li><a href="tel:+51<?=whatsapp_numero()?>">+51 <?=whatsapp_numero()?></a></li>
-                <li><a href="mailto:info@noviasconamor.com">info@noviasconamor.com</a></li>
+                <li><?= esc($whatsappConfig->direccion) ?></li>
+                <li><?=whatsapp_numero()?></li>
+                <li><?= esc($whatsappConfig->correo) ?></li>
             </ul>
         </div>
     </div>

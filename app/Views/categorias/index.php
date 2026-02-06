@@ -40,11 +40,12 @@
                 <table class="table table-hover align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th width="10%">ID</th>
-                            <th width="35%">Nombre</th>
-                            <th width="35%">Slug</th>
+                            <th width="8%">ID</th>
+                            <th width="10%">Imagen</th>
+                            <th width="27%">Nombre</th>
+                            <th width="30%">Slug</th>
                             <th width="10%" class="text-center">Tipo</th>
-                            <th width="10%" class="text-center">Acciones</th>
+                            <th width="15%" class="text-center">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -56,6 +57,18 @@
                             ?>
                                 <tr>
                                     <td><strong>#<?= $categoria['id'] ?></strong></td>
+                                    <td>
+                                        <?php if (!empty($categoria['image_categoria'])): ?>
+                                            <img src="<?= base_url('uploads/categorias/' . $categoria['image_categoria']) ?>" 
+                                                 alt="<?= esc($categoria['nombre']) ?>"
+                                                 class="categoria-imagen-mini"
+                                                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                        <?php else: ?>
+                                            <div class="categoria-sin-imagen" style="width: 50px; height: 50px; background: #e9ecef; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-image text-muted"></i>
+                                            </div>
+                                        <?php endif; ?>
+                                    </td>
                                     <td>
                                         <?= esc($categoria['nombre']) ?>
                                         <?php if ($esProtegida): ?>

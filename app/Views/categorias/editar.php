@@ -34,7 +34,7 @@
     <!-- Formulario -->
     <div class="card">
         <div class="card-body">
-            <form action="<?= base_url('user/categorias/actualizar/' . $categoria['id']) ?>" method="POST">
+            <form action="<?= base_url('user/categorias/actualizar/' . $categoria['id']) ?>" method="POST" enctype="multipart/form-data">
                 <?= csrf_field() ?>
 
                 <div class="row">
@@ -91,6 +91,60 @@
                             <i class="fas fa-info-circle me-1"></i>
                             Solo letras minúsculas, números, guiones y guiones bajos
                         </small>
+                    </div>
+                </div>
+
+                <!-- Imagen de Categoría -->
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="imagen_categoria" class="form-label">
+                            Imagen de la Categoría
+                        </label>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="preview-imagen-categoria">
+                                    <?php if (!empty($categoria['image_categoria'])): ?>
+                                        <img id="imagen-preview" 
+                                             src="<?= base_url('uploads/categorias/' . $categoria['image_categoria']) ?>" 
+                                             alt="<?= esc($categoria['nombre']) ?>">
+                                    <?php else: ?>
+                                        <div class="no-imagen-preview" id="preview-container">
+                                            <i class="fas fa-image"></i>
+                                            <p>Sin imagen</p>
+                                        </div>
+                                        <img id="imagen-preview" style="display: none;">
+                                    <?php endif; ?>
+                                </div>
+                                <?php if (!empty($categoria['image_categoria'])): ?>
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" 
+                                               type="checkbox" 
+                                               id="eliminarImagen" 
+                                               name="eliminar_imagen" 
+                                               value="1">
+                                        <label class="form-check-label text-danger" for="eliminarImagen">
+                                            <i class="fas fa-trash me-1"></i>
+                                            Eliminar imagen actual
+                                        </label>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="file" 
+                                       class="form-control" 
+                                       id="imagen_categoria" 
+                                       name="imagen_categoria" 
+                                       accept="image/*"
+                                       onchange="previsualizarImagen(this)">
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Formatos permitidos: JPG, PNG, GIF. Tamaño máximo: 2MB
+                                    <?php if (!empty($categoria['image_categoria'])): ?>
+                                        <br>Dejar vacío para mantener la imagen actual
+                                    <?php endif; ?>
+                                </small>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -161,7 +215,57 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+// Previsualizar imagen
+function previsualizarImagen(input) {
+    const preview = document.getElementById('imagen-preview');
+    const noPreview = document.getElementById('preview-container');
+    
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+            if (noPreview) noPreview.style.display = 'none';
+        };
+        
+        reader.readAsDataURL(input.files[0]);
+    }
+}
 </script>
+
+<style>
+.preview-imagen-categoria {
+    width: 100%;
+    height: 200px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px dashed #dee2e6;
+    margin-bottom: 15px;
+}
+
+.preview-imagen-categoria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-imagen-preview {
+    text-align: center;
+    color: #adb5bd;
+}
+
+.no-imagen-preview i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    opacity: 0.3;
+}
+</style>
 
 
 <?= $this->endSection() ?>

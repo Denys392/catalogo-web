@@ -102,10 +102,16 @@
                 </div>
 
                 <!-- Botón -->
-                <button type="submit" class="btn-login">
+                <button type="submit" class="btn-login" id="btn-login" data-lock-time="<?= isset($lockTime) ? (int)$lockTime : 0 ?>">
                     <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
-                    Iniciar Sesión
+                    <span id="btn-text">Iniciar Sesión</span>
                 </button>
+                
+                <!-- Mensaje de bloqueo con contador -->
+                <div id="lockout-message" style="display: none; margin-top: 15px; padding: 12px; background-color: #fee; border: 1px solid #fcc; border-radius: 8px; text-align: center; color: #c33;">
+                    <i class="fas fa-lock" style="margin-right: 8px;"></i>
+                    Bloqueado. Espera <strong id="countdown">0</strong> segundos
+                </div>
             </form>
 
             <!-- Link volver al sitio -->
@@ -117,6 +123,9 @@
             </div>
         </div>
     </div>
+
+<!-- JavaScript de throttling -->
+<script src="<?= base_url('js/login-throttle.js') ?>"></script>
 
 </body>
 </html>

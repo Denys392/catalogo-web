@@ -114,7 +114,7 @@ if (!function_exists('whatsapp_button')) {
 if (!function_exists('whatsapp_telefono_formateado')) {
     /**
      * Devuelve el número formateado para mostrar
-     * Ejemplo: 51956428655 → +51 956 428 655
+     * Ejemplo:  → +51 
      * 
      * @return string
      */

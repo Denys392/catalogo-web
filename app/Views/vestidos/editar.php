@@ -434,19 +434,20 @@
 
 .form-control:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px var(--primary-light);
+    border-color: #28A745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15);
 }
 
 /* ===== COLORES SIMPLIFICADOS ===== */
 .color-selection-simple {
     display: flex;
     flex-wrap: wrap;
-    gap:  8px;
+    gap:  10px;
 }
 
 .color-chip {
     cursor: pointer;
+    position: relative;
 }
 
 .color-chip input {
@@ -455,28 +456,30 @@
 
 .color-chip .color-dot {
     display: block;
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     border-radius:  50%;
     border: 3px solid transparent;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    transition: all 0.3s;
 }
 
 .color-chip:hover .color-dot {
     transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 
 .color-chip input:checked + .color-dot {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px white, 0 0 0 4px var(--primary-color);
+    border-color: #28A745;
+    box-shadow: 0 0 0 2px white, 0 0 0 5px #28A745, 0 4px 12px rgba(40, 167, 69, 0.4);
+    transform: scale(1.15);
 }
 
 /* ===== TALLAS SIMPLIFICADAS ===== */
 .talla-selection-simple {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
 .talla-chip {
@@ -491,25 +494,29 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 48px;
-    height: 48px;
-    padding: 0 16px;
-    border:  2px solid var(--border-color);
+    min-width: 52px;
+    height: 52px;
+    padding: 0 18px;
+    border:  2px solid #E0E0E0;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
-    transition: all 0.2s;
+    transition: all 0.3s;
     background: white;
 }
 
 .talla-chip:hover .talla-label {
-    border-color: var(--primary-color);
+    border-color: #28A745;
+    transform: translateY(-2px);
 }
 
 .talla-chip input:checked + .talla-label {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
+    background: #28A745;
+    border-color: #28A745;
+    border-width: 3px;
     color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
 
 /* ===== IMÁGENES POR COLOR ===== */
@@ -550,8 +557,8 @@
 
 .btn-add-images {
     padding: 8px 14px;
-    border: 2px solid var(--primary-dark);
-    background: var(--primary-dark);
+    border: 2px solid #28A745;
+    background: #28A745;
     color: white;
     border-radius: 6px;
     font-size: 13px;
@@ -560,13 +567,14 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s;
+    transition: all 0.3s;
 }
 
 .btn-add-images:hover {
-    background: transparent;
-    color: var(--primary-dark);
-    border-color: var(--primary-dark);
+    background: #218838;
+    border-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
 
 .file-hidden {
@@ -770,24 +778,27 @@
 }
 
 .btn-primary {
-    background: var(--primary-color);
+    background: #28A745;
     color: white;
+    border: none;
 }
 
 .btn-primary:hover {
-    background: #4338ca;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
 }
 
 .btn-outline {
     background: white;
-    color: var(--text-color);
-    border: 2px solid var(--border-color);
+    color: #2C2C2C;
+    border: 2px solid #E0E0E0;
 }
 
 .btn-outline:hover {
-    border-color: var(--text-color);
+    border-color: #DC3545;
+    color: #DC3545;
+    background: #FFF5F5;
 }
 
 .danger-zone {

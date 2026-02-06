@@ -30,39 +30,46 @@
 .grid-2 {
     display:  grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
-    margin-top: 50px;
+    gap: 30px;
+    margin-top: 40px;
 }
 
 .mision-card,
 .vision-card {
     background-color: var(--color-white);
-    padding: 40px 35px;
-    border:  1px solid var(--color-border);
+    padding: 40px 30px;
+    border: 1px solid var(--color-border);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .mision-card .icon,
 .vision-card .icon {
-    font-size:  48px;
-    margin-bottom:  20px;
+    font-size: 36px;
+    margin-bottom: 20px;
+    line-height: 1;
 }
 
 .mision-card h3,
 .vision-card h3 {
     font-family: var(--font-heading);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 400;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: var(--color-text);
 }
 
 .mision-card p,
 .vision-card p {
-    font-size:  15px;
-    line-height:  1.8;
+    font-size: 15px;
+    line-height: 1.9;
     color: var(--color-text-light);
     margin: 0;
+    max-width: 450px;
+    text-align: center;
 }
 
 /* ===== VALORES ===== */
@@ -81,7 +88,7 @@
 
 .valor-item {
     text-align: center;
-    padding: 30px 20px;
+    padding: 25px 15px;
     background-color:  var(--color-white);
     border: 1px solid var(--color-border);
     transition: border-color 0.3s ease;
@@ -92,8 +99,18 @@
 }
 
 .valor-icon {
-    font-size: 36px;
-    margin-bottom:  15px;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 15px;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.valor-icon svg {
+    width: 100%;
+    height: 100%;
 }
 
 .valor-item h4 {
@@ -146,11 +163,15 @@
     padding: 40px;
     border: 1px solid var(--color-border);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .contacto-icon {
-    font-size: 48px;
+    font-size: 36px;
     margin-bottom: 20px;
+    line-height: 1;
 }
 
 .contacto-card h4 {
@@ -217,6 +238,13 @@
 }
 
 /* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .valores-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+}
+
 @media (max-width: 768px) {
     .container-narrow {
         padding: 0 20px;
@@ -244,7 +272,13 @@
     }
 
     .valor-item {
-        padding: 25px 15px;
+        padding: 20px 15px;
+    }
+
+    .valor-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 12px;
     }
 
     .galeria-item {
@@ -280,6 +314,11 @@
         grid-template-columns: 1fr;
     }
 
+    .valor-icon {
+        width: 32px;
+        height: 32px;
+    }
+
     .galeria-item {
         height:  300px;
     }
@@ -289,9 +328,25 @@
         padding: 30px 20px;
     }
 
+    .mision-card .icon,
+    .vision-card .icon {
+        font-size: 32px;
+        margin-bottom: 18px;
+    }
+
     .mision-card h3,
     .vision-card h3 {
-        font-size: 24px;
+        font-size: 22px;
+    }
+
+    .mision-card p,
+    .vision-card p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .contacto-icon {
+        font-size: 32px;
     }
 
     .cta-final .cta-content {

@@ -39,6 +39,7 @@ class Filters extends BaseFilters
         'chain'      => \CodeIgniter\Shield\Filters\ChainAuth::class,
         'auth-rates' => \CodeIgniter\Shield\Filters\AuthRates::class,
         'permisos'   => \App\Filters\PermisosFilter::class,
+        'login-throttle' => \App\Filters\LoginThrottleFilter::class,
     ];
 
     /**

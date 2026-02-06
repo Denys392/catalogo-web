@@ -26,7 +26,7 @@ class WhatsApp extends BaseConfig
     /**
      * Dirección de la tienda
      */
-    public string $direccion = 'Jr. de la Unión 866, Cercado de Lima 15001';
+    public string $direccion = 'Jr.Huallaga 311, Lima 15001';
     
     /**
      * Referencia de ubicación
@@ -37,4 +37,6 @@ class WhatsApp extends BaseConfig
      * Enlace de Google Maps
      */
     public string $linkMaps = 'https://maps.app.goo.gl/ecUNqEkt2H3nA6Wr8';
+
+    public string $correo = "noviasconamor@gmail.com" ;
 }

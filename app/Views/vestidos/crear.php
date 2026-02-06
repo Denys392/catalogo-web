@@ -124,12 +124,11 @@
                                 <input type="checkbox" 
                                        name="colores[]" 
                                        value="<?= $color['id'] ?>"
+                                       data-color-nombre="<?= esc($color['nombre']) ?>"
+                                       data-color-hex="<?= esc($color['hex']) ?>"
                                        <?= is_array(old('colores')) && in_array($color['id'], old('colores')) ? 'checked' : '' ?>
                                        onchange="actualizarSeccionesImagenes()">
-                                <span class="color-dot" 
-                                      style="background-color: <?= esc($color['hex']) ?>" 
-                                      title="<?= esc($color['nombre']) ?>"></span>
-                                <span class="color-name-mini"><?= esc($color['nombre']) ?></span>
+                                <span class="color-dot" style="background-color: <?= esc($color['hex']) ?>" title="<?= esc($color['nombre']) ?>"></span>
                             </label>
                             <?php endforeach; ?>
                         </div>
@@ -170,7 +169,7 @@
                         Selecciona los colores arriba para poder subir imágenes para cada uno.
                     </p>
                     
-                    <div id="imagenes-por-color-container">
+                    <div id="imagenes-por-color">
                         <div class="empty-color-message">
                             <i class="fas fa-palette"></i>
                             <p>Selecciona al menos un color para subir imágenes</p>
@@ -305,62 +304,45 @@
 
 .form-control:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+    border-color: #28A745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15);
 }
 
 /* ===== COLORES ===== */
 .color-selection-simple {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
 .color-chip {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s;
-    background: white;
-}
-
-.color-chip:hover {
-    border-color: var(--primary-color);
-    background: var(--bg-light);
-    transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.color-chip input:checked + .color-dot {
-    box-shadow: 0 0 0 3px var(--primary-color);
-}
-
-.color-chip input:checked ~ .color-name-mini {
-    font-weight: 600;
-    color: var(--primary-color);
+    position: relative;
 }
 
 .color-chip input {
     display: none;
 }
 
-.color-dot {
-    width: 28px;
-    height: 28px;
+.color-chip .color-dot {
+    display: block;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    border: 3px solid white;
-    box-shadow: 0 0 0 2px var(--border-color), 0 2px 8px rgba(0,0,0,0.2);
+    border: 3px solid transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     transition: all 0.3s;
-    flex-shrink: 0;
 }
 
-.color-name-mini {
-    font-size: 13px;
-    flex: 1;
+.color-chip:hover .color-dot {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.color-chip input:checked + .color-dot {
+    border-color: #28A745;
+    box-shadow: 0 0 0 2px white, 0 0 0 5px #28A745, 0 4px 12px rgba(40, 167, 69, 0.4);
+    transform: scale(1.15);
 }
 
 /* ===== TALLAS ===== */
@@ -379,26 +361,44 @@
 }
 
 .talla-label {
-    display: inline-block;
-    padding: 8px 16px;
-    border: 2px solid var(--border-color);
-    border-radius: 6px;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 52px;
+    padding: 0 18px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
     transition: all 0.3s;
-}
-
-.talla-chip input:checked ~ .talla-label {
-    background: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
+    background: white;
+    color: #2C2C2C;
 }
 
 .talla-chip:hover .talla-label {
-    border-color: var(--primary-color);
+    border-color: #28A745;
+    transform: translateY(-2px);
+}
+
+.talla-chip input:checked + .talla-label {
+    background: #28A745;
+    border-color: #28A745;
+    border-width: 3px;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
 
 /* ===== IMÁGENES POR COLOR ===== */
+#imagenes-por-color {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .empty-color-message {
+    display: block;
     text-align: center;
     padding: 40px 20px;
     color: var(--secondary-light);
@@ -411,8 +411,7 @@
 }
 
 .color-imagenes-section {
-    margin-bottom: 20px;
-    padding: 15px;
+    padding: 16px;
     background: var(--bg-light);
     border-radius: 8px;
 }
@@ -435,59 +434,70 @@
 
 .color-name {
     flex: 1;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
 }
 
-.btn-add-images-inline {
+.btn-add-images {
     padding: 8px 14px;
-    background: var(--primary-dark);
+    border: 2px solid #28A745;
+    background: #28A745;
     color: white;
-    border: 2px solid var(--primary-dark);
     border-radius: 6px;
-    cursor: pointer;
     font-size: 13px;
     font-weight: 500;
-    transition: all 0.3s;
-    display: inline-flex;
+    cursor: pointer;
+    display: flex;
     align-items: center;
     gap: 6px;
+    transition: all 0.3s;
 }
 
-.btn-add-images-inline:hover {
-    background: transparent;
-    color: var(--primary-dark);
-    border-color: var(--primary-dark);
+.btn-add-images:hover {
+    background: #218838;
+    border-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
 }
 
 .file-hidden {
     display: none;
 }
 
-.imagenes-preview-grid {
+.imagenes-mini-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
 }
 
 .empty-images-preview {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 30px;
-    color: var(--secondary-light);
+    padding: 20px;
+    color: var(--text-light);
+    font-size: 13px;
 }
 
 .empty-images-preview i {
     font-size: 32px;
-    opacity: 0.3;
     margin-bottom: 8px;
+    opacity: 0.3;
 }
 
 .preview-imagen-item {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 6px;
+    border-radius: 8px;
     overflow: hidden;
+    background: white;
     border: 2px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.preview-imagen-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .preview-imagen-item img {
@@ -539,23 +549,27 @@
 }
 
 .btn-primary {
-    background: var(--primary-color);
+    background: #28A745;
     color: white;
+    border: none;
 }
 
 .btn-primary:hover {
-    background: var(--primary-dark);
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
 }
 
 .btn-outline {
     background: white;
-    color: var(--text-dark);
-    border: 2px solid var(--border-color);
+    color: #2C2C2C;
+    border: 2px solid #E0E0E0;
 }
 
 .btn-outline:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: #DC3545;
+    color: #DC3545;
+    background: #FFF5F5;
 }
 
 .btn-lg {
@@ -623,16 +637,18 @@ function previsualizarPortada(input) {
 
 // Actualizar secciones de imágenes según colores seleccionados
 function actualizarSeccionesImagenes() {
-    const container = document.getElementById('imagenes-por-color-container');
+    const container = document.getElementById('imagenes-por-color');
     const checkboxes = document.querySelectorAll('input[name="colores[]"]:checked');
     const coloresSeleccionados = Array.from(checkboxes).map(cb => parseInt(cb.value));
     
-    // Si no hay colores seleccionados, mostrar mensaje
+    console.log('Colores seleccionados:', coloresSeleccionados);
+    
+    // Si no hay colores seleccionados, mostrar solo mensaje
     if (coloresSeleccionados.length === 0) {
         // Ocultar todas las secciones
-        container.querySelectorAll('.color-imagenes-section').forEach(s => s.style.display = 'none');
+        container.querySelectorAll('.color-imagenes-section').forEach(s => s.remove());
         
-        // Mostrar mensaje si no existe
+        // Asegurar que existe el mensaje vacío
         let mensaje = container.querySelector('.empty-color-message');
         if (!mensaje) {
             container.innerHTML = `
@@ -640,37 +656,46 @@ function actualizarSeccionesImagenes() {
                     <i class="fas fa-palette"></i>
                     <p>Selecciona al menos un color para subir imágenes</p>
                 </div>
-            ` + container.innerHTML;
+            `;
         } else {
             mensaje.style.display = 'block';
         }
         return;
     }
     
-    // Ocultar mensaje vacío si existe
+    // HAY colores seleccionados - ocultar/remover mensaje vacío
     const mensaje = container.querySelector('.empty-color-message');
     if (mensaje) {
-        mensaje.style.display = 'none';
+        mensaje.remove(); // Eliminar completamente para evitar conflictos
     }
     
     // Procesar cada color seleccionado
     coloresSeleccionados.forEach(colorId => {
         let seccion = container.querySelector(`[data-color-id="${colorId}"]`);
         
-        // Si la sección no existe, crearla
+        // Si la sección NO existe, crearla
         if (!seccion) {
-            const color = coloresData.find(c => c.id === colorId);
-            if (!color) return;
+            // Buscar el checkbox correspondiente para obtener los datos
+            const checkbox = document.querySelector(`input[name="colores[]"][value="${colorId}"]`);
+            if (!checkbox) {
+                console.error('Checkbox no encontrado para color:', colorId);
+                return;
+            }
+            
+            const colorNombre = checkbox.dataset.colorNombre || 'Color';
+            const colorHex = checkbox.dataset.colorHex || '#000000';
+            
+            console.log('Creando sección para color:', colorNombre, colorHex);
             
             const seccionHTML = `
-                <div class="color-imagenes-section" data-color-id="${colorId}">
+                <div class="color-imagenes-section" data-color-id="${colorId}" style="display: block;">
                     <div class="color-section-header">
-                        <span class="color-dot-inline" style="background-color: ${color.hex}"></span>
-                        <span class="color-name">${color.nombre}</span>
+                        <span class="color-dot-inline" style="background-color: ${colorHex}"></span>
+                        <span class="color-name">${colorNombre}</span>
                         <button type="button" 
-                                class="btn-add-images-inline" 
-                                onclick="document.getElementById('file-${colorId}').click()">
-                            <i class="fas fa-upload"></i> Seleccionar Imágenes
+                                class="btn-add-images" 
+                                data-color-id="${colorId}">
+                            <i class="fas fa-plus"></i> Añadir
                         </button>
                     </div>
                     
@@ -680,26 +705,51 @@ function actualizarSeccionesImagenes() {
                            class="file-hidden" 
                            multiple 
                            accept="image/*"
-                           onchange="previsualizarImagenesColor(this, ${colorId})">
+                           data-color-id="${colorId}">
                     
-                    <div class="imagenes-preview-grid" id="preview-grid-${colorId}">
+                    <div class="imagenes-mini-grid" id="preview-grid-${colorId}">
                         <div class="empty-images-preview">
                             <i class="fas fa-image"></i>
-                            <span>Sin imágenes seleccionadas</span>
+                            <span>Sin imágenes</span>
                         </div>
                     </div>
                 </div>
             `;
             
             container.insertAdjacentHTML('beforeend', seccionHTML);
+            
+            // IMPORTANTE: Buscar la sección recién creada
             seccion = container.querySelector(`[data-color-id="${colorId}"]`);
+            
+            if (!seccion) {
+                console.error('No se pudo encontrar la sección recién creada para color:', colorId);
+                return;
+            }
+            
+            // Registrar eventos para el botón y el input
+            const btnAdd = seccion.querySelector('.btn-add-images');
+            const fileInput = seccion.querySelector('input[type="file"]');
+            
+            if (btnAdd && fileInput) {
+                btnAdd.addEventListener('click', function() {
+                    console.log('Click en botón añadir para color:', colorId);
+                    fileInput.click();
+                });
+                
+                fileInput.addEventListener('change', function() {
+                    console.log('Archivos seleccionados:', this.files.length);
+                    previsualizarImagenesColor(this, colorId);
+                });
+            } else {
+                console.error('No se encontraron botón o input para color:', colorId);
+            }
+        } else {
+            // La sección ya existe, solo mostrarla
+            seccion.style.display = 'block';
         }
-        
-        // Mostrar la sección
-        seccion.style.display = 'block';
     });
     
-    // Ocultar secciones de colores no seleccionados (sin eliminarlas)
+    // Ocultar secciones de colores NO seleccionados
     container.querySelectorAll('.color-imagenes-section').forEach(seccion => {
         const colorId = parseInt(seccion.dataset.colorId);
         if (!coloresSeleccionados.includes(colorId)) {
@@ -711,59 +761,26 @@ function actualizarSeccionesImagenes() {
 // Previsualizar imágenes por color
 function previsualizarImagenesColor(input, colorId) {
     const grid = document.getElementById('preview-grid-' + colorId);
-    const newFiles = input.files;
+    const files = input.files;
     
-    if (newFiles && newFiles.length > 0) {
+    if (files && files.length > 0) {
         // Eliminar mensaje vacío si existe
         const emptyMsg = grid.querySelector('.empty-images-preview');
         if (emptyMsg) {
             emptyMsg.remove();
         }
         
-        // ACUMULAR archivos en lugar de reemplazar
-        const dt = new DataTransfer();
-        const indexInicial = grid.querySelectorAll('.preview-imagen-item').length;
-        
-        // Agregar archivos existentes primero
-        const todosLosArchivos = [];
-        
-        // Si ya había archivos guardados, agregarlos primero
-        if (input.dataset.allFiles) {
-            const archivosAnteriores = JSON.parse(input.dataset.allFiles);
-            archivosAnteriores.forEach(f => todosLosArchivos.push(f));
-        }
-        
-        // Agregar los nuevos archivos
-        Array.from(newFiles).forEach(file => todosLosArchivos.push(file));
-        
-        // Reconstruir DataTransfer con TODOS los archivos
-        todosLosArchivos.forEach(file => {
-            dt.items.add(file);
-        });
-        
-        // Actualizar el input con todos los archivos acumulados
-        input.files = dt.files;
-        
-        // Guardar referencia de archivos
-        input.dataset.allFiles = JSON.stringify(todosLosArchivos.map((f, i) => ({
-            name: f.name,
-            size: f.size,
-            type: f.type,
-            index: i
-        })));
-        
-        // Agregar previsualizaciones SOLO de los archivos NUEVOS
-        Array.from(newFiles).forEach((file, idx) => {
+        // Mostrar previsualización de cada archivo
+        Array.from(files).forEach((file, index) => {
             const reader = new FileReader();
-            const fileIndex = indexInicial + idx;
             
             reader.onload = function(e) {
                 const div = document.createElement('div');
                 div.className = 'preview-imagen-item';
-                div.dataset.fileIndex = fileIndex;
+                div.dataset.fileIndex = index;
                 div.innerHTML = `
-                    <img src="${e.target.result}" alt="Preview ${fileIndex + 1}">
-                    <button type="button" class="btn-remove-preview" onclick="eliminarPreview(${colorId}, ${fileIndex})">
+                    <img src="${e.target.result}" alt="Preview ${index + 1}">
+                    <button type="button" class="btn-remove-preview" onclick="eliminarPreview(${colorId}, ${index})" title="Eliminar">
                         <i class="fas fa-times"></i>
                     </button>
                 `;
@@ -772,15 +789,6 @@ function previsualizarImagenesColor(input, colorId) {
             
             reader.readAsDataURL(file);
         });
-        
-        console.log('Total de archivos acumulados para color ' + colorId + ':', input.files.length);
-    } else {
-        grid.innerHTML = `
-            <div class="empty-images-preview">
-                <i class="fas fa-image"></i>
-                <span>Sin imágenes seleccionadas</span>
-            </div>
-        `;
     }
 }
 
@@ -789,61 +797,45 @@ function eliminarPreview(colorId, fileIndex) {
     const input = document.getElementById('file-' + colorId);
     const grid = document.getElementById('preview-grid-' + colorId);
     
+    if (!input || !input.files) return;
+    
     // Obtener el elemento visual a eliminar
-    const items = Array.from(grid.querySelectorAll('.preview-imagen-item'));
-    const itemToRemove = items.find(item => parseInt(item.dataset.fileIndex) === fileIndex);
+    const item = grid.querySelector(`[data-file-index="${fileIndex}"]`);
+    if (item) {
+        item.remove();
+    }
     
-    if (!itemToRemove) return;
+    // Crear nuevo DataTransfer sin el archivo eliminado
+    const dt = new DataTransfer();
+    const files = Array.from(input.files);
     
-    if (input && input.files.length > 0) {
-        const dt = new DataTransfer();
-        const nuevosArchivos = [];
-        
-        // Reconstruir sin el archivo eliminado
-        Array.from(input.files).forEach((file, i) => {
-            if (i !== fileIndex) {
-                dt.items.add(file);
-                nuevosArchivos.push(file);
+    files.forEach((file, i) => {
+        if (i !== fileIndex) {
+            dt.items.add(file);
+        }
+    });
+    
+    // Actualizar el input con los archivos restantes
+    input.files = dt.files;
+    
+    // Si no quedan archivos, mostrar mensaje vacío
+    if (input.files.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-images-preview">
+                <i class="fas fa-image"></i>
+                <span>Sin imágenes</span>
+            </div>
+        `;
+    } else {
+        // Reindexar los elementos restantes
+        const items = grid.querySelectorAll('.preview-imagen-item');
+        items.forEach((item, newIndex) => {
+            item.dataset.fileIndex = newIndex;
+            const btn = item.querySelector('.btn-remove-preview');
+            if (btn) {
+                btn.setAttribute('onclick', `eliminarPreview(${colorId}, ${newIndex})`);
             }
         });
-        
-        input.files = dt.files;
-        
-        // Actualizar dataset
-        if (nuevosArchivos.length > 0) {
-            input.dataset.allFiles = JSON.stringify(nuevosArchivos.map((f, i) => ({
-                name: f.name,
-                size: f.size,
-                type: f.type,
-                index: i
-            })));
-        } else {
-            delete input.dataset.allFiles;
-        }
-        
-        console.log('Eliminado archivo en índice', fileIndex, 'Archivos restantes:', input.files.length);
-        
-        // Eliminar el preview visual
-        itemToRemove.remove();
-        
-        // Si no quedan archivos, mostrar mensaje
-        if (input.files.length === 0) {
-            grid.innerHTML = `
-                <div class="empty-images-preview">
-                    <i class="fas fa-image"></i>
-                    <span>Sin imágenes seleccionadas</span>
-                </div>
-            `;
-        } else {
-            // Reindexar los elementos restantes
-            grid.querySelectorAll('.preview-imagen-item').forEach((item, newIndex) => {
-                item.dataset.fileIndex = newIndex;
-                const btn = item.querySelector('.btn-remove-preview');
-                if (btn) {
-                    btn.setAttribute('onclick', `eliminarPreview(${colorId}, ${newIndex})`);
-                }
-            });
-        }
     }
 }
 
