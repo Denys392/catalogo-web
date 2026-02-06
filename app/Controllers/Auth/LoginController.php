@@ -13,6 +13,11 @@ class LoginController extends ShieldLogin
      */
     public function loginView()
     {
+        // Si el usuario ya está autenticado, redirigir al dashboard
+        if (auth()->loggedIn()) {
+            return redirect()->to(config('Auth')->redirects['login']);
+        }
+        
         // Verificar si está bloqueado
         $lockTime = LoginThrottleFilter::getRemainingLockTime($this->request);
         

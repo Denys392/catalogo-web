@@ -30,7 +30,7 @@
         <!-- Logo -->
         <div class="logo">
             <a href="<?= base_url('/') ?>">
-                <img src="<?= base_url('img/Logo.png') ?>" alt="Novias con Amor">
+                <img src="<?= base_url('img/logo.png') ?>" alt="Novias con Amor">
             </a>
         </div>
 
